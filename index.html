@@ -9,182 +9,175 @@
 <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
   :root{
-    --bg:#0c1016;
-    --bg-2:#141b24;
-    --bg-3:#1b242f;
-    --line:#28333f;
-    --line-2:#36444f;
-    --text:#e7eef5;
-    --text-soft:#93a2b3;
-    --lime:#a8e83a;
-    --lime-dim:#7fb52a;
-    --cyan:#3fc0f0;
-    --amber:#f5b13d;
-    --red:#f4756a;
-    --violet:#b794f6;
+    --bg:#0c1016; --bg-2:#141b24; --bg-3:#1b242f;
+    --line:#28333f; --line-2:#36444f;
+    --text:#e7eef5; --text-soft:#93a2b3;
+    --lime:#a8e83a; --cyan:#3fc0f0; --amber:#f5b13d; --red:#f4756a; --violet:#b794f6;
+    --on-accent:#0c1016; --grid:rgba(255,255,255,.022); --glow:rgba(168,232,58,.45);
     --maxw:1080px;
   }
+  body.light{
+    --bg:#f5f3ea; --bg-2:#ffffff; --bg-3:#efece0;
+    --line:#e3dfd0; --line-2:#cfc9b6;
+    --text:#181c14; --text-soft:#5e6357;
+    --lime:#4f8a1c; --cyan:#1f7ba3; --amber:#a9700d; --red:#bf3b2c; --violet:#7a4ec0;
+    --on-accent:#ffffff; --grid:rgba(0,0,0,.03); --glow:rgba(79,138,28,.3);
+  }
   *{box-sizing:border-box;margin:0;padding:0}
-  html{scroll-behavior:smooth;scroll-padding-top:80px}
+  html{scroll-behavior:smooth;scroll-padding-top:86px}
   body{
     background:var(--bg);color:var(--text);
     font-family:"IBM Plex Sans",sans-serif;font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased;
-    background-image:
-      linear-gradient(rgba(255,255,255,.022) 1px,transparent 1px),
-      linear-gradient(90deg,rgba(255,255,255,.022) 1px,transparent 1px);
-    background-size:34px 34px;
+    background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);
+    background-size:34px 34px;transition:background-color .35s ease,color .35s ease;
   }
-  ::selection{background:var(--lime);color:#0c1016}
+  body,nav,.card,.demo,.stat,.verdict,table,.tbl-wrap,.learn,.ref,.casebox,.tgl,.btn,.btn-mini,.seg,.icon-btn,.nav-links a,svg.chart{
+    transition:background-color .35s ease,border-color .35s ease,color .35s ease,box-shadow .35s ease;
+  }
+  ::selection{background:var(--lime);color:var(--on-accent)}
   h1,h2,h3,h4,h5{font-family:"Chakra Petch",sans-serif;font-weight:600;line-height:1.1;letter-spacing:.01em}
   .mono{font-family:"IBM Plex Mono",monospace}
   a{color:var(--lime);text-decoration:none}
 
-  /* NAV */
-  nav{position:sticky;top:0;z-index:50;background:rgba(12,16,22,.82);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
-  .nav-in{max-width:var(--maxw);margin:0 auto;display:flex;align-items:center;justify-content:space-between;padding:13px 22px;gap:14px}
-  .brand{font-family:"Chakra Petch",sans-serif;font-weight:700;font-size:18px;letter-spacing:.02em;display:flex;align-items:center;gap:9px;white-space:nowrap}
-  .brand .dot{width:10px;height:10px;background:var(--lime);box-shadow:0 0 12px var(--lime);transform:rotate(45deg)}
-  .nav-links{display:flex;gap:3px;flex-wrap:wrap;font-family:"IBM Plex Mono",monospace;font-size:12.5px}
-  .nav-links a{color:var(--text-soft);padding:6px 10px;border-radius:6px;transition:.15s}
+  nav{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:blur(11px);border-bottom:1px solid var(--line)}
+  .nav-in{max-width:var(--maxw);margin:0 auto;display:flex;align-items:center;justify-content:space-between;padding:12px 18px;gap:10px}
+  .brand{font-family:"Chakra Petch",sans-serif;font-weight:700;font-size:17px;letter-spacing:.02em;display:flex;align-items:center;gap:9px;white-space:nowrap}
+  .brand .dot{width:10px;height:10px;background:var(--lime);box-shadow:0 0 12px var(--lime);transform:rotate(45deg);flex:none}
+  .nav-right{display:flex;align-items:center;gap:8px}
+  .nav-links{display:flex;gap:2px;flex-wrap:wrap;font-family:"IBM Plex Mono",monospace;font-size:12px}
+  .nav-links a{color:var(--text-soft);padding:6px 9px;border-radius:6px}
   .nav-links a:hover{background:var(--bg-3);color:var(--lime)}
-  .nav-toggle{display:none;background:none;border:1px solid var(--line-2);border-radius:7px;padding:8px 11px;cursor:pointer;font-family:"IBM Plex Mono",monospace;font-size:13px;color:var(--text)}
+  .lang{display:inline-flex;background:var(--bg-2);border:1px solid var(--line-2);border-radius:8px;padding:3px;gap:2px}
+  .lang button{font-family:"IBM Plex Mono",monospace;font-size:11px;font-weight:600;border:none;background:none;padding:6px 8px;border-radius:5px;cursor:pointer;color:var(--text-soft);transition:.15s;min-width:30px}
+  .lang button.on{background:var(--lime);color:var(--on-accent)}
+  .icon-btn{width:38px;height:38px;border:1px solid var(--line-2);background:var(--bg-2);border-radius:9px;cursor:pointer;color:var(--text);font-size:16px;display:flex;align-items:center;justify-content:center}
+  .icon-btn:hover{border-color:var(--lime);color:var(--lime)}
+  .nav-toggle{display:none;width:40px;height:38px;border:1px solid var(--line-2);background:var(--bg-2);border-radius:9px;cursor:pointer;color:var(--text);font-size:16px;align-items:center;justify-content:center}
 
   .wrap{max-width:var(--maxw);margin:0 auto;padding:0 22px}
-  section{padding:76px 0;border-bottom:1px solid var(--line)}
-  .eyebrow{font-family:"IBM Plex Mono",monospace;font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--lime);font-weight:500}
+  section{padding:74px 0;border-bottom:1px solid var(--line)}
+  .eyebrow{font-family:"IBM Plex Mono",monospace;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--lime);font-weight:500}
 
-  /* HERO */
-  .hero{padding:66px 0 60px;position:relative;overflow:hidden}
+  .hero{padding:62px 0 58px;position:relative;overflow:hidden}
   .hero-grid{display:grid;grid-template-columns:1.3fr .85fr;gap:46px;align-items:center}
-  .hero h1{font-size:clamp(42px,7.5vw,78px);font-weight:700;letter-spacing:-.01em;line-height:1.02}
+  .hero h1{font-size:clamp(40px,7.4vw,76px);font-weight:700;letter-spacing:-.01em;line-height:1.03}
   .hero h1 .hl{color:var(--lime)}
-  .hero .lede{font-size:20px;color:var(--text-soft);max-width:48ch;margin-top:22px}
+  .hero .lede{font-size:19px;color:var(--text-soft);max-width:48ch;margin-top:22px}
   .hero .meta{display:flex;gap:24px;margin-top:30px;flex-wrap:wrap;font-family:"IBM Plex Mono",monospace;font-size:12.5px;color:var(--text-soft)}
   .hero .meta b{color:var(--text);font-weight:600;display:block;font-size:14px;margin-top:2px}
-  .hero-art{width:100%;max-width:330px;margin-left:auto}
-  .btn-row{display:flex;gap:11px;margin-top:32px;flex-wrap:wrap}
-  .btn{display:inline-flex;align-items:center;gap:8px;font-family:"IBM Plex Mono",monospace;font-size:13px;font-weight:500;padding:12px 19px;border-radius:9px;cursor:pointer;transition:.18s;border:1px solid transparent}
-  .btn-primary{background:var(--lime);color:#0c1016;font-weight:600}
-  .btn-primary:hover{box-shadow:0 0 22px rgba(168,232,58,.45);transform:translateY(-2px)}
+  .hero-art{width:100%;max-width:320px;margin-left:auto}
+  .btn-row{display:flex;gap:11px;margin-top:30px;flex-wrap:wrap}
+  .btn{display:inline-flex;align-items:center;gap:8px;font-family:"IBM Plex Mono",monospace;font-size:13px;font-weight:500;padding:13px 19px;border-radius:9px;cursor:pointer;border:1px solid transparent}
+  .btn-primary{background:var(--lime);color:var(--on-accent);font-weight:600}
+  .btn-primary:hover{box-shadow:0 0 22px var(--glow);transform:translateY(-2px)}
   .btn-ghost{background:transparent;border-color:var(--line-2);color:var(--text)}
   .btn-ghost:hover{border-color:var(--lime);color:var(--lime)}
 
-  /* CARDS */
-  .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px;margin-top:34px}
-  .card{background:var(--bg-2);border:1px solid var(--line);border-radius:14px;padding:23px;transition:.2s;position:relative;overflow:hidden;display:block}
+  .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:16px;margin-top:34px}
+  .card{background:var(--bg-2);border:1px solid var(--line);border-radius:14px;padding:23px;position:relative;overflow:hidden;display:block}
   .card::before{content:"";position:absolute;top:0;left:0;width:100%;height:2px;background:var(--lime);transform:scaleX(0);transform-origin:left;transition:.25s}
   .card:hover{transform:translateY(-4px);border-color:var(--line-2);background:var(--bg-3)}
   .card:hover::before{transform:scaleX(1)}
   .card .num{font-family:"IBM Plex Mono",monospace;font-size:12px;font-weight:600;color:var(--lime);letter-spacing:.12em}
-  .card h3{font-size:22px;margin:9px 0 8px;color:var(--text)}
-  .card p{font-size:15px;color:var(--text-soft)}
-  .card .tag{display:inline-block;margin-top:13px;font-family:"IBM Plex Mono",monospace;font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;background:var(--bg);border:1px solid var(--line-2);padding:4px 9px;border-radius:6px;color:var(--text-soft)}
+  .card h3{font-size:21px;margin:9px 0 8px;color:var(--text)}
+  .card p{font-size:14.5px;color:var(--text-soft)}
+  .card .tag{display:inline-block;margin-top:13px;font-family:"IBM Plex Mono",monospace;font-size:10.5px;letter-spacing:.05em;text-transform:uppercase;background:var(--bg);border:1px solid var(--line-2);padding:4px 9px;border-radius:6px;color:var(--text-soft)}
   .card .arrow{position:absolute;right:20px;bottom:20px;font-family:"IBM Plex Mono",monospace;color:var(--lime);transition:.2s}
   .card:hover .arrow{transform:translateX(4px)}
 
-  /* PROJECT HEAD */
   .proj-head{display:flex;gap:18px;align-items:baseline;flex-wrap:wrap;margin-bottom:6px}
-  .proj-head .pn{font-family:"Chakra Petch",sans-serif;font-size:clamp(54px,10vw,104px);font-weight:700;color:transparent;-webkit-text-stroke:1.5px var(--line-2);line-height:.8}
-  .proj-title h2{font-size:clamp(28px,4.6vw,44px);font-weight:600}
+  .proj-head .pn{font-family:"Chakra Petch",sans-serif;font-size:clamp(52px,10vw,100px);font-weight:700;color:transparent;-webkit-text-stroke:1.5px var(--line-2);line-height:.8}
+  .proj-title h2{font-size:clamp(27px,4.6vw,43px);font-weight:600}
   .proj-title .eyebrow{margin-bottom:8px}
-  .src-pill{font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.05em;text-transform:uppercase;padding:5px 11px;border-radius:6px;border:1px solid var(--line-2);color:var(--cyan);background:var(--bg-2);white-space:nowrap}
+  .src-pill{font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.04em;text-transform:uppercase;padding:5px 11px;border-radius:6px;border:1px solid var(--line-2);color:var(--cyan);background:var(--bg-2);white-space:nowrap}
 
-  .block{margin-top:38px}
-  .block-label{font-family:"IBM Plex Mono",monospace;font-size:11.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--lime);display:flex;align-items:center;gap:12px;margin-bottom:16px;font-weight:500}
-  .block-label::before{content:"";width:24px;height:1px;background:var(--lime)}
-  .prose p{margin-bottom:14px;max-width:70ch;color:#cdd8e3}
-  .prose strong{font-weight:600;color:var(--text)}
+  .block{margin-top:36px}
+  .block-label{font-family:"IBM Plex Mono",monospace;font-size:11.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--lime);display:flex;align-items:center;gap:12px;margin-bottom:16px;font-weight:500}
+  .block-label::before{content:"";width:24px;height:1px;background:var(--lime);flex:none}
+  .prose p{margin-bottom:14px;max-width:70ch;color:var(--text)}
+  .prose strong{font-weight:600}
   .prose em{color:var(--lime);font-style:normal;font-weight:500}
   code{font-family:"IBM Plex Mono",monospace;font-size:.88em;background:var(--bg-3);border:1px solid var(--line);border-radius:5px;padding:1px 6px;color:var(--cyan)}
 
-  /* DEMO */
-  .demo{background:var(--bg-2);border:1px solid var(--line);border-radius:16px;padding:clamp(18px,3vw,30px);position:relative}
-  .demo::after{content:"";position:absolute;inset:0;border-radius:16px;pointer-events:none;box-shadow:inset 0 0 0 1px rgba(168,232,58,.06)}
-  .demo-title{font-family:"IBM Plex Mono",monospace;font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--text-soft);margin-bottom:4px;display:flex;align-items:center;gap:8px}
+  .demo{background:var(--bg-2);border:1px solid var(--line);border-radius:16px;padding:clamp(16px,3vw,30px)}
+  .demo-title{font-family:"IBM Plex Mono",monospace;font-size:11.5px;letter-spacing:.13em;text-transform:uppercase;color:var(--text-soft);margin-bottom:4px;display:flex;align-items:center;gap:8px}
   .demo-title .live{width:7px;height:7px;border-radius:50%;background:var(--lime);box-shadow:0 0 8px var(--lime);animation:pulse 1.8s infinite}
   @keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
-  .demo h4{font-family:"Chakra Petch",sans-serif;font-size:22px;margin-bottom:18px;color:var(--text)}
+  .demo h4{font-family:"Chakra Petch",sans-serif;font-size:21px;margin-bottom:18px;color:var(--text)}
   .demo-grid{display:grid;grid-template-columns:1fr 1fr;gap:26px;align-items:start}
 
   .ctrl{margin:16px 0}
-  .ctrl label{display:flex;justify-content:space-between;align-items:baseline;font-family:"IBM Plex Mono",monospace;font-size:12.5px;color:var(--text-soft);margin-bottom:8px}
-  .ctrl label b{color:var(--lime);font-size:14px;font-weight:600}
-  input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:5px;border-radius:5px;background:linear-gradient(90deg,var(--lime) 0%,var(--lime) var(--p,50%),var(--line-2) var(--p,50%));outline:none;cursor:pointer}
-  input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:20px;height:20px;border-radius:50%;background:var(--text);border:3px solid var(--bg-2);box-shadow:0 0 10px rgba(0,0,0,.5);cursor:pointer;transition:.12s}
-  input[type=range]::-webkit-slider-thumb:hover{background:var(--lime);transform:scale(1.15)}
-  input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;background:var(--text);border:3px solid var(--bg-2);cursor:pointer}
+  .ctrl label{display:flex;justify-content:space-between;align-items:baseline;font-family:"IBM Plex Mono",monospace;font-size:12.5px;color:var(--text-soft);margin-bottom:8px;gap:10px}
+  .ctrl label b{color:var(--lime);font-size:14px;font-weight:600;white-space:nowrap}
+  input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:6px;border-radius:6px;background:linear-gradient(90deg,var(--lime) 0%,var(--lime) var(--p,50%),var(--line-2) var(--p,50%));outline:none;cursor:pointer}
+  input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:24px;height:24px;border-radius:50%;background:var(--text);border:3px solid var(--bg-2);box-shadow:0 0 10px rgba(0,0,0,.35);cursor:pointer;transition:.12s}
+  input[type=range]::-webkit-slider-thumb:hover{background:var(--lime);transform:scale(1.12)}
+  input[type=range]::-moz-range-thumb{width:24px;height:24px;border-radius:50%;background:var(--text);border:3px solid var(--bg-2);cursor:pointer}
 
   .stat-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:10px;margin-top:8px}
   .stat{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:13px}
-  .stat .k{font-family:"IBM Plex Mono",monospace;font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--text-soft)}
+  .stat .k{font-family:"IBM Plex Mono",monospace;font-size:10.5px;letter-spacing:.05em;text-transform:uppercase;color:var(--text-soft)}
   .stat .v{font-family:"IBM Plex Mono",monospace;font-size:22px;font-weight:600;color:var(--text);margin-top:3px}
   .stat.good .v{color:var(--lime)} .stat.bad .v{color:var(--red)} .stat.cyan .v{color:var(--cyan)} .stat.amber .v{color:var(--amber)}
 
-  .verdict{margin-top:16px;padding:14px 16px;border-radius:10px;background:var(--bg);border:1px solid var(--line);border-left:3px solid var(--lime);font-size:15px;color:#cdd8e3}
-  .verdict b{color:var(--text)}
-  .verdict.win{border-left-color:var(--lime);background:rgba(168,232,58,.07)}
-  .verdict.over{border-left-color:var(--red);background:rgba(244,117,106,.07)}
-
-  .seg{display:inline-flex;background:var(--bg);border:1px solid var(--line);border-radius:9px;padding:4px;gap:4px;margin-bottom:16px;flex-wrap:wrap}
-  .seg button{font-family:"IBM Plex Mono",monospace;font-size:12px;border:none;background:none;padding:8px 13px;border-radius:6px;cursor:pointer;color:var(--text-soft);transition:.15s}
-  .seg button.on{background:var(--lime);color:#0c1016;font-weight:600}
+  .verdict{margin-top:16px;padding:14px 16px;border-radius:10px;background:var(--bg);border:1px solid var(--line);border-left:3px solid var(--lime);font-size:15px;color:var(--text)}
+  .verdict b{font-weight:600}
+  .verdict.win{border-left-color:var(--lime);background:color-mix(in srgb,var(--lime) 9%,var(--bg))}
+  .verdict.over{border-left-color:var(--red);background:color-mix(in srgb,var(--red) 9%,var(--bg))}
 
   .toggle-row{display:flex;gap:9px;flex-wrap:wrap;margin:12px 0}
-  .tgl{font-family:"IBM Plex Mono",monospace;font-size:12.5px;padding:9px 13px;border-radius:8px;border:1px solid var(--line-2);background:var(--bg);cursor:pointer;transition:.15s;color:var(--text-soft);display:flex;align-items:center;gap:7px}
+  .tgl{font-family:"IBM Plex Mono",monospace;font-size:12.5px;padding:11px 13px;border-radius:8px;border:1px solid var(--line-2);background:var(--bg);cursor:pointer;color:var(--text-soft);display:flex;align-items:center;gap:7px;min-height:42px}
   .tgl:hover{border-color:var(--lime)}
-  .tgl.on{background:rgba(168,232,58,.12);border-color:var(--lime);color:var(--lime)}
+  .tgl.on{background:color-mix(in srgb,var(--lime) 14%,var(--bg));border-color:var(--lime);color:var(--lime)}
   .tgl .px{font-size:10px;opacity:.7}
 
   svg.chart{width:100%;height:auto;display:block;background:var(--bg);border-radius:10px;border:1px solid var(--line)}
-  .legend{display:flex;gap:15px;flex-wrap:wrap;font-family:"IBM Plex Mono",monospace;font-size:11.5px;color:var(--text-soft);margin-top:11px}
+  .legend{display:flex;gap:14px;flex-wrap:wrap;font-family:"IBM Plex Mono",monospace;font-size:11.5px;color:var(--text-soft);margin-top:11px}
   .legend span{display:flex;align-items:center;gap:6px}
-  .legend i{width:12px;height:12px;border-radius:3px;display:inline-block}
+  .legend i{width:12px;height:12px;border-radius:3px;display:inline-block;flex:none}
 
-  .btn-mini{font-family:"IBM Plex Mono",monospace;font-size:12px;padding:9px 14px;border-radius:8px;border:1px solid var(--line-2);background:var(--bg-3);color:var(--text);cursor:pointer;transition:.15s}
+  .btn-mini{font-family:"IBM Plex Mono",monospace;font-size:12px;padding:11px 14px;border-radius:8px;border:1px solid var(--line-2);background:var(--bg-3);color:var(--text);cursor:pointer;min-height:42px}
   .btn-mini:hover{border-color:var(--lime);color:var(--lime)}
-  .btn-mini.solid{background:var(--lime);color:#0c1016;border-color:var(--lime);font-weight:600}
+  .btn-mini.solid{background:var(--lime);color:var(--on-accent);border-color:var(--lime);font-weight:600}
+  .btn-mini.solid:hover{color:var(--on-accent)}
 
   .route-chips{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin:14px 0;min-height:34px;font-family:"IBM Plex Mono",monospace;font-size:13px}
   .route-chips .ch{background:var(--bg-3);border:1px solid var(--line-2);border-radius:7px;padding:6px 11px;color:var(--text)}
   .route-chips .ar{color:var(--text-soft)}
 
-  /* TABLES */
-  .tbl-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:var(--bg-2)}
-  table{border-collapse:collapse;width:100%;font-size:14.5px;min-width:460px}
-  caption{text-align:left;font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--text-soft);padding:13px 15px 0}
+  .tbl-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:var(--bg-2);-webkit-overflow-scrolling:touch}
+  table{border-collapse:collapse;width:100%;font-size:14.5px;min-width:440px}
+  caption{text-align:left;font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.09em;text-transform:uppercase;color:var(--text-soft);padding:13px 15px 0}
   th,td{text-align:left;padding:11px 15px;border-bottom:1px solid var(--line)}
-  thead th{font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.05em;text-transform:uppercase;color:var(--cyan);background:var(--bg);font-weight:500}
+  thead th{font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.04em;text-transform:uppercase;color:var(--cyan);background:var(--bg);font-weight:500}
   tbody tr:last-child td{border-bottom:none}
-  tbody tr:hover{background:var(--bg-3)}
   td .mono,td.num{font-family:"IBM Plex Mono",monospace}
   td.num,th.num{text-align:right}
-  .src-note{font-family:"IBM Plex Mono",monospace;font-size:11px;color:var(--text-soft);margin-top:10px}
+  .src-note{font-family:"IBM Plex Mono",monospace;font-size:11px;color:var(--text-soft);margin-top:10px;line-height:1.5}
 
   .casebox{background:var(--bg-2);border:1px solid var(--line);border-left:3px solid var(--cyan);border-radius:0 12px 12px 0;padding:20px 22px;margin-top:16px}
   .casebox h5{font-size:18px;margin-bottom:8px;color:var(--text)}
-  .casebox .src{font-family:"IBM Plex Mono",monospace;font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--cyan);margin-bottom:10px}
+  .casebox .src{font-family:"IBM Plex Mono",monospace;font-size:10.5px;letter-spacing:.07em;text-transform:uppercase;color:var(--cyan);margin-bottom:10px}
 
-  /* LEARN */
   .learn-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:8px}
   .learn{background:var(--bg-2);border:1px solid var(--line);border-radius:13px;padding:20px}
-  .learn .ic{font-family:"Chakra Petch",sans-serif;font-weight:700;font-size:12px;letter-spacing:.1em;text-transform:uppercase;margin-bottom:12px;display:inline-block;padding:5px 10px;border-radius:6px}
-  .learn.k .ic{color:var(--lime);background:rgba(168,232,58,.1)}
-  .learn.s .ic{color:var(--cyan);background:rgba(63,192,240,.1)}
-  .learn.r .ic{color:var(--violet);background:rgba(183,148,246,.12)}
+  .learn .ic{font-family:"Chakra Petch",sans-serif;font-weight:700;font-size:12px;letter-spacing:.09em;text-transform:uppercase;margin-bottom:12px;display:inline-block;padding:5px 10px;border-radius:6px}
+  .learn.k .ic{color:var(--lime);background:color-mix(in srgb,var(--lime) 13%,transparent)}
+  .learn.s .ic{color:var(--cyan);background:color-mix(in srgb,var(--cyan) 13%,transparent)}
+  .learn.r .ic{color:var(--violet);background:color-mix(in srgb,var(--violet) 15%,transparent)}
   .learn p,.learn li{font-size:14.5px;color:var(--text-soft)}
   .learn ul{list-style:none}
   .learn li{padding-left:17px;position:relative;margin-bottom:7px}
   .learn li::before{content:"▸";position:absolute;left:0;color:var(--lime)}
 
-  /* REFLECTION */
-  .reflect-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(255px,1fr));gap:14px;margin-top:28px}
-  .ref{background:var(--bg-2);border:1px solid var(--line);border-radius:13px;padding:22px;transition:.2s}
+  .reflect-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px;margin-top:28px}
+  .ref{background:var(--bg-2);border:1px solid var(--line);border-radius:13px;padding:22px}
   .ref:hover{border-color:var(--lime);transform:translateY(-3px)}
-  .ref .q{font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--lime);margin-bottom:11px}
+  .ref .q{font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.09em;text-transform:uppercase;color:var(--lime);margin-bottom:11px}
   .ref h4{font-size:19px;margin-bottom:10px;color:var(--text)}
   .ref p{font-size:14.5px;color:var(--text-soft)}
 
-  footer{padding:50px 0 64px;text-align:center}
+  footer{padding:48px 0 64px;text-align:center}
   footer .brand{justify-content:center;margin-bottom:14px}
   footer p{font-family:"IBM Plex Mono",monospace;font-size:12px;color:var(--text-soft)}
 
@@ -193,487 +186,423 @@
 
   @media(max-width:860px){
     body{font-size:16px}
-    .hero-grid{grid-template-columns:1fr;gap:28px}
-    .hero-art{max-width:220px;margin:0}
+    .hero-grid{grid-template-columns:1fr;gap:26px}
+    .hero-art{max-width:200px;margin:0}
     .demo-grid{grid-template-columns:1fr;gap:18px}
     .learn-grid{grid-template-columns:1fr}
-    .nav-links{display:none;position:absolute;top:100%;left:0;right:0;background:var(--bg);border-bottom:1px solid var(--line);flex-direction:column;padding:10px 16px;gap:2px}
+    .nav-links{display:none;position:absolute;top:100%;left:0;right:0;background:var(--bg);border-bottom:1px solid var(--line);flex-direction:column;padding:10px 16px;gap:2px;box-shadow:0 14px 30px -18px rgba(0,0,0,.6)}
     .nav-links.open{display:flex}
-    .nav-links a{padding:11px 10px;font-size:14px}
-    .nav-toggle{display:block}
-    section{padding:54px 0}
+    .nav-links a{padding:12px 10px;font-size:14px}
+    .nav-toggle{display:flex}
+    .brand{font-size:15px}
+    .lang button{padding:7px 7px;min-width:28px}
+    section{padding:52px 0}
+    .wrap{padding:0 16px}
   }
+  @media(max-width:380px){ .brand span:last-child{display:none} }
 </style>
 </head>
 <body>
 
-<!-- NAV -->
 <nav>
   <div class="nav-in">
-    <div class="brand"><span class="dot"></span>Samandar · MgmtSci</div>
-    <button class="nav-toggle" id="navToggle">menu ▾</button>
-    <div class="nav-links" id="navLinks">
-      <a href="#home">Home</a>
-      <a href="#p1">01 LP</a>
-      <a href="#p2">02 Simplex</a>
-      <a href="#p3">03 Linearize</a>
-      <a href="#p4">04 B&amp;B</a>
-      <a href="#p5">05 TSP</a>
-      <a href="#reflection">Reflection</a>
+    <div class="brand"><span class="dot"></span><span>Samandar · MgmtSci</span></div>
+    <div class="nav-right">
+      <div class="nav-links" id="navLinks">
+        <a href="#home" data-i18n="nav.home">Home</a>
+        <a href="#p1" data-i18n="nav.p1">01 Decision Trees</a>
+        <a href="#p2" data-i18n="nav.p2">02 Scholarship</a>
+        <a href="#p3" data-i18n="nav.p3">03 Star Wars</a>
+        <a href="#p4" data-i18n="nav.p4">04 B&amp;B</a>
+        <a href="#p5" data-i18n="nav.p5">05 TSP</a>
+        <a href="#reflection" data-i18n="nav.ref">Reflection</a>
+      </div>
+      <div class="lang" id="langSeg">
+        <button data-lang="en" class="on">EN</button>
+        <button data-lang="ru">RU</button>
+        <button data-lang="uz">UZ</button>
+      </div>
+      <button class="icon-btn" id="themeBtn" aria-label="Toggle theme">☀</button>
+      <button class="nav-toggle" id="navToggle" aria-label="Menu">☰</button>
     </div>
   </div>
 </nav>
 
-<!-- HOME -->
 <header class="hero wrap" id="home">
   <div class="hero-grid">
     <div>
-      <span class="eyebrow">Course Portfolio · Spring 2026</span>
-      <h1>Management Science,<br>solved <span class="hl">live</span>.</h1>
-      <p class="lede">Five core ideas from Operations Research — turning messy real-world problems into math you can actually <strong>optimize</strong>. Every project ships with a working solver you can poke at.</p>
+      <span class="eyebrow" data-i18n="hero.eyebrow">Course Portfolio · Spring 2026</span>
+      <h1 data-i18n-html="hero.h1">Management Science,<br>made <span class="hl">decisive</span>.</h1>
+      <p class="lede" data-i18n="hero.lede">Five real projects from my Operations Research course — deciding under uncertainty, optimizing under budgets, and even reading a Star Wars planet as a management decision. Each one ships with a solver you can play with.</p>
       <div class="meta">
-        <div><span>Student</span><b>Samandar</b></div>
-        <div><span>Course</span><b>Management Science &amp; Operations Research</b></div>
-        <div><span>Source</span><b>Bombelli et al. (2024) · interactive OR text</b></div>
+        <div><span data-i18n="hero.mStudent">Student</span><b>Samandar</b></div>
+        <div><span data-i18n="hero.mCourse">Course</span><b data-i18n="hero.mCourseV">Management Science &amp; Operations Research</b></div>
+        <div><span data-i18n="hero.mSource">Source</span><b>Bombelli et al. (2024)</b></div>
       </div>
       <div class="btn-row">
-        <a class="btn btn-primary" href="#p1">Run the projects →</a>
-        <a class="btn btn-ghost" href="#reflection">Read my reflection</a>
+        <a class="btn btn-primary" href="#p1" data-i18n="hero.btn1">Run the projects →</a>
+        <a class="btn btn-ghost" href="#reflection" data-i18n="hero.btn2">Read my reflection</a>
       </div>
     </div>
     <div class="hero-art">
-      <!-- decorative feasible-region / optimization motif -->
       <svg viewBox="0 0 320 320" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-        <defs><linearGradient id="fr" x1="0" y1="1" x2="1" y2="0">
-          <stop offset="0%" stop-color="#a8e83a" stop-opacity=".05"/><stop offset="100%" stop-color="#a8e83a" stop-opacity=".28"/>
-        </linearGradient></defs>
-        <g stroke="#28333f" stroke-width="1">
-          <line x1="40" y1="20" x2="40" y2="280"/><line x1="40" y1="280" x2="300" y2="280"/>
-          <line x1="40" y1="220" x2="300" y2="220" stroke-opacity=".4"/>
-          <line x1="40" y1="160" x2="300" y2="160" stroke-opacity=".4"/>
-          <line x1="40" y1="100" x2="300" y2="100" stroke-opacity=".4"/>
-          <line x1="100" y1="20" x2="100" y2="280" stroke-opacity=".4"/>
-          <line x1="160" y1="20" x2="160" y2="280" stroke-opacity=".4"/>
-          <line x1="220" y1="20" x2="220" y2="280" stroke-opacity=".4"/>
-        </g>
-        <polygon points="40,280 220,280 220,200 140,120 40,120" fill="url(#fr)" stroke="#a8e83a" stroke-width="1.5"/>
-        <g stroke="#3fc0f0" stroke-width="1.4" stroke-dasharray="4 5" opacity=".8">
-          <line x1="20" y1="240" x2="240" y2="40"/><line x1="60" y1="280" x2="280" y2="80"/>
-        </g>
-        <g fill="#0c1016" stroke="#a8e83a" stroke-width="2">
-          <circle cx="40" cy="280" r="5"/><circle cx="220" cy="280" r="5"/><circle cx="220" cy="200" r="5"/><circle cx="40" cy="120" r="5"/>
-        </g>
-        <circle cx="140" cy="120" r="7" fill="#a8e83a"/>
-        <circle cx="140" cy="120" r="13" fill="none" stroke="#a8e83a" stroke-opacity=".4" stroke-width="1.5"/>
-        <text x="150" y="116" font-family="IBM Plex Mono" font-size="11" fill="#a8e83a">optimal</text>
+        <g stroke="var(--line)" stroke-width="1" opacity=".6"><line x1="40" y1="40" x2="40" y2="280"/><line x1="40" y1="280" x2="290" y2="280"/></g>
+        <line x1="160" y1="70" x2="90" y2="160" stroke="var(--cyan)" stroke-width="1.6"/>
+        <line x1="160" y1="70" x2="230" y2="160" stroke="var(--cyan)" stroke-width="1.6"/>
+        <line x1="90" y1="160" x2="60" y2="250" stroke="var(--lime)" stroke-width="2"/>
+        <line x1="90" y1="160" x2="125" y2="250" stroke="var(--line-2)" stroke-width="1.4"/>
+        <line x1="230" y1="160" x2="200" y2="250" stroke="var(--line-2)" stroke-width="1.4"/>
+        <line x1="230" y1="160" x2="265" y2="250" stroke="var(--line-2)" stroke-width="1.4"/>
+        <rect x="150" y="58" width="22" height="22" fill="var(--bg)" stroke="var(--cyan)" stroke-width="2"/>
+        <circle cx="90" cy="160" r="13" fill="var(--bg)" stroke="var(--cyan)" stroke-width="2"/>
+        <circle cx="230" cy="160" r="13" fill="var(--bg)" stroke="var(--cyan)" stroke-width="2"/>
+        <circle cx="60" cy="250" r="11" fill="var(--lime)"/>
+        <circle cx="60" cy="250" r="17" fill="none" stroke="var(--lime)" stroke-opacity=".4" stroke-width="1.5"/>
+        <g fill="var(--bg)" stroke="var(--line-2)" stroke-width="1.6"><circle cx="125" cy="250" r="9"/><circle cx="200" cy="250" r="9"/><circle cx="265" cy="250" r="9"/></g>
+        <text x="60" y="285" text-anchor="middle" font-family="IBM Plex Mono" font-size="10" fill="var(--lime)" data-i18n="hero.optimal">optimal</text>
       </svg>
     </div>
   </div>
-
   <div class="cards">
-    <a class="card" href="#p1"><div class="num">PROJECT 01</div><h3>Linear Optimization</h3><p>Turn a word problem into a model, then find the best corner of the feasible region.</p><span class="tag">Activity · Solver</span><span class="arrow">→</span></a>
-    <a class="card" href="#p2"><div class="num">PROJECT 02</div><h3>The Simplex Algorithm</h3><p>Augmented form, slack variables, and why you can't just check every corner by hand.</p><span class="tag">Reading · Calculator</span><span class="arrow">→</span></a>
-    <a class="card" href="#p3"><div class="num">PROJECT 03</div><h3>Linearization</h3><p>Big-M switches and binary tricks that bend non-linear logic into solvable form.</p><span class="tag">Reading · Logic Lab</span><span class="arrow">→</span></a>
-    <a class="card" href="#p4"><div class="num">PROJECT 04</div><h3>Branch &amp; Bound</h3><p>Integer programming via divide-and-conquer — can you beat the solver at building a pizza?</p><span class="tag">Activity · Game</span><span class="arrow">→</span></a>
-    <a class="card" href="#p5"><div class="num">PROJECT 05</div><h3>Networks &amp; the TSP</h3><p>My hand-solved delivery route problem, rebuilt as a playable route optimizer.</p><span class="tag">Activity · Game</span><span class="arrow">→</span></a>
+    <a class="card" href="#p1"><div class="num">PROJECT 01</div><h3 data-i18n="c1.t">Decision Trees</h3><p data-i18n="c1.d">Choosing under uncertainty with expected value — when is a risky investment actually worth it?</p><span class="tag" data-i18n="tag.actCalc">Activity · Calculator</span><span class="arrow">→</span></a>
+    <a class="card" href="#p2"><div class="num">PROJECT 02</div><h3 data-i18n="c2.t">Custom Optimization</h3><p data-i18n="c2.d">My own scholarship-allocation problem: maximize student impact without blowing the budget.</p><span class="tag" data-i18n="tag.modelGame">Model · Game</span><span class="arrow">→</span></a>
+    <a class="card" href="#p3"><div class="num">PROJECT 03</div><h3 data-i18n="c3.t">May the 4th: Star Wars</h3><p data-i18n="c3.d">Why did the Rebels hide on Hoth? A location-selection &amp; risk-management decision.</p><span class="tag" data-i18n="tag.caseTool">Case Study · Tool</span><span class="arrow">→</span></a>
+    <a class="card" href="#p4"><div class="num">PROJECT 04</div><h3 data-i18n="c4.t">Branch &amp; Bound</h3><p data-i18n="c4.d">Integer optimization as a decision tree — can you beat the solver at building a pizza?</p><span class="tag" data-i18n="tag.actGame">Activity · Game</span><span class="arrow">→</span></a>
+    <a class="card" href="#p5"><div class="num">PROJECT 05</div><h3 data-i18n="c5.t">Networks &amp; the TSP</h3><p data-i18n="c5.d">My hand-solved delivery routing problem, rebuilt as a playable route optimizer.</p><span class="tag" data-i18n="tag.actGame2">Activity · Game</span><span class="arrow">→</span></a>
   </div>
 </header>
 
-<!-- ============ PROJECT 1 — LINEAR OPTIMIZATION ============ -->
 <section id="p1">
   <div class="wrap">
     <div class="proj-head reveal">
       <div class="pn">01</div>
-      <div class="proj-title"><span class="eyebrow">Chapters 4 & 6 · pp. 17–66</span><h2>Linear Optimization &amp; the Feasible Region</h2></div>
-      <span class="src-pill">Source · Activity &amp; Reading</span>
+      <div class="proj-title"><span class="eyebrow" data-i18n="p1.eyebrow">Decision Analysis</span><h2 data-i18n="p1.title">Decision Trees</h2></div>
+      <span class="src-pill" data-i18n="p1.src">Source · Activity &amp; Research</span>
     </div>
-
     <div class="block prose reveal">
-      <div class="block-label">Project Overview</div>
-      <p>This is where Management Science clicks: taking a vague business goal and rewriting it as <em>sets, parameters, decision variables, an objective function, and constraints</em>. Once a problem is in that form, geometry takes over.</p>
-      <p>The big result is almost too clean — <strong>in any linear problem with a solution, the optimum always sits at a corner of the feasible region.</strong> Not the middle, not an edge: a corner. The demo below is the street-food truck problem I solved in class; drag the values and watch the optimal corner move.</p>
+      <div class="block-label" data-i18n="lbl.overview">Project Overview</div>
+      <p data-i18n-html="p1.ov1">This project is about making decisions when you <em>don't know what will happen.</em> A decision tree lays out each choice as a branch, attaches probabilities to the uncertain outcomes, and rolls them up into a single number — the <strong>expected value (EV)</strong> — so managers can compare options on equal footing.</p>
+      <p data-i18n-html="p1.ov2">It matters because most real business choices (launch a product, enter a market, expand) are bets, not certainties. The demo below is the classic case I studied: a company weighing a $1M product launch. Move the probability and watch the recommendation flip.</p>
     </div>
-
     <div class="block reveal">
-      <div class="block-label">Demonstration · Interactive</div>
+      <div class="block-label" data-i18n="lbl.demoI">Demonstration · Interactive</div>
       <div class="demo">
-        <div class="demo-title"><span class="live"></span>Feasible Region Solver — Street Food Co.</div>
-        <h4>Pick how many customers each truck pulls — find the optimal mix</h4>
+        <div class="demo-title"><span class="live"></span><span data-i18n="p1.dTitle">Expected-Value Decision Tree</span></div>
+        <h4 data-i18n="p1.dH">Should the company invest? Set the odds and the stakes</h4>
         <div class="demo-grid">
           <div>
-            <p class="src-note" style="margin-bottom:14px">Budget €360k · taco truck €30k (max 8) · burrito truck €40k (max 6).<br>maximize <code>c₁·x₁ + c₂·x₂</code> customers.</p>
-            <div class="ctrl"><label>Customers per <b>taco</b> truck (×1,000) <b><span id="lpC1">2</span>k</b></label><input type="range" id="lpc1" min="1" max="6" step="0.5" value="2"></div>
-            <div class="ctrl"><label>Customers per <b>burrito</b> truck (×1,000) <b><span id="lpC2">5</span>k</b></label><input type="range" id="lpc2" min="1" max="6" step="0.5" value="5"></div>
+            <div class="ctrl"><label><span data-i18n="p1.cP">Probability of success</span> <b><span id="dtP">60</span>%</b></label><input type="range" id="dtp" min="0" max="100" step="5" value="60"></div>
+            <div class="ctrl"><label><span data-i18n="p1.cW">Profit if it succeeds</span> <b>$<span id="dtW">2.0</span>M</b></label><input type="range" id="dtw" min="0.5" max="5" step="0.1" value="2.0"></div>
+            <div class="ctrl"><label><span data-i18n="p1.cL">Loss if it fails</span> <b>−$<span id="dtL">0.5</span>M</b></label><input type="range" id="dtl" min="0" max="3" step="0.1" value="0.5"></div>
             <div class="stat-row">
-              <div class="stat good"><div class="k">Optimal mix</div><div class="v" id="lpMix">—</div></div>
-              <div class="stat cyan"><div class="k">Max customers</div><div class="v" id="lpZ">—</div></div>
+              <div class="stat amber"><div class="k" data-i18n="p1.sEV">Expected value</div><div class="v" id="dtEV">—</div></div>
+              <div class="stat good"><div class="k" data-i18n="p1.sDec">Decision</div><div class="v" id="dtDec" style="font-size:17px">—</div></div>
             </div>
-            <div class="verdict" id="lpVerdict"></div>
+            <div class="verdict" id="dtVerdict"></div>
           </div>
           <div>
-            <svg class="chart" id="lpChart" viewBox="0 0 340 300"></svg>
-            <div class="legend"><span><i style="background:rgba(168,232,58,.3);border:1px solid #a8e83a"></i> feasible region</span><span><i style="background:#3fc0f0"></i> objective line</span><span><i style="background:#a8e83a"></i> optimal corner</span></div>
+            <svg class="chart" id="dtChart" viewBox="0 0 320 240"></svg>
+            <div class="legend"><span><i style="background:var(--cyan)"></i> <span data-i18n="p1.lgChance">chance node</span></span><span><i style="background:var(--lime)"></i> <span data-i18n="p1.lgChosen">chosen branch</span></span></div>
           </div>
         </div>
-        <p class="src-note">Default values reproduce Example 6.1: optimum at (4 taco, 6 burrito) = 38,000 customers, spending the entire budget.</p>
+        <p class="src-note" data-i18n-html="p1.note">EV = P(success) × profit − P(fail) × loss. Default values give 0.6×2.0 − 0.4×0.5 = $1.0M, so investing beats the $0 of not investing.</p>
       </div>
     </div>
-
     <div class="block reveal">
-      <div class="block-label">Evidence · From my notes</div>
-      <div class="tbl-wrap">
-        <table>
-          <caption>Street Food Co. — corner-point evaluation (default values)</caption>
-          <thead><tr><th>Corner (x₁, x₂)</th><th>Meaning</th><th class="num">Z = 2x₁ + 5x₂</th></tr></thead>
-          <tbody>
-            <tr><td class="mono">(0, 0)</td><td>Buy nothing</td><td class="num">0</td></tr>
-            <tr><td class="mono">(8, 0)</td><td>Max taco trucks</td><td class="num">16</td></tr>
-            <tr><td class="mono">(8, 3)</td><td>Taco limit ∩ budget</td><td class="num">31</td></tr>
-            <tr><td class="mono">(4, 6)</td><td>Burrito limit ∩ budget</td><td class="num">38 ✓</td></tr>
-            <tr><td class="mono">(0, 6)</td><td>Max burrito trucks</td><td class="num">30</td></tr>
-          </tbody>
-        </table>
+      <div class="block-label" data-i18n="lbl.evid">Evidence · From my project</div>
+      <div class="casebox">
+        <div class="src" data-i18n="p1.caseSrc">Worked Example · $1M Product Launch</div>
+        <h5 data-i18n="p1.caseH">The expected-value calculation</h5>
+        <p class="prose" data-i18n-html="p1.caseP">A company weighs a $1M launch: 60% chance of $2M profit, 40% chance of $500k loss. <code>EV = (0.6 × 2,000,000) + (0.4 × −500,000) = 1,200,000 − 200,000 = $1,000,000.</code> Since EV is positive, the investment is worthwhile. In class we learned to structure the choice into branches, assign probabilities, compute the expected monetary value (EMV), and compare alternatives.</p>
       </div>
       <div class="tbl-wrap" style="margin-top:16px">
         <table>
-          <caption>The five building blocks of any model</caption>
-          <thead><tr><th>Component</th><th>What it is</th></tr></thead>
+          <caption data-i18n="p1.tCap">Limitations of decision trees in business investments</caption>
+          <thead><tr><th data-i18n="p1.tH1">Limitation</th><th data-i18n="p1.tH2">Why it bites</th></tr></thead>
           <tbody>
-            <tr><td>Sets</td><td>Indexed groups of distinct elements (trucks, depots, customers)</td></tr>
-            <tr><td>Parameters</td><td>Known fixed values (costs, capacities, distances)</td></tr>
-            <tr><td>Decision variables</td><td>The unknowns we solve for (how many of each truck)</td></tr>
-            <tr><td>Objective function</td><td>The KPI to maximize or minimize</td></tr>
-            <tr><td>Constraints</td><td>Inequalities that bound what we're allowed to do</td></tr>
+            <tr><td data-i18n="p1.r1a">Uncertain probability estimates</td><td data-i18n="p1.r1b">Outcomes depend on market conditions that are hard to predict</td></tr>
+            <tr><td data-i18n="p1.r2a">Ignores external shocks</td><td data-i18n="p1.r2b">Crises, new competition, or regulation may not be in the model</td></tr>
+            <tr><td data-i18n="p1.r3a">Over-reliance on expected value</td><td data-i18n="p1.r3b">EV assumes risk neutrality, but many investors are risk-averse</td></tr>
+            <tr><td data-i18n="p1.r4a">Complex projects get messy</td><td data-i18n="p1.r4b">Large multi-stage decisions create overly complicated trees</td></tr>
           </tbody>
         </table>
       </div>
-      <p class="src-note">Recreated from my notes on pp. 17–46 (Pinocchio Inc., Fertilizer) and the Example 6.1 solve.</p>
     </div>
-
     <div class="block reveal">
-      <div class="block-label">What did I learn?</div>
+      <div class="block-label" data-i18n="lbl.learn">What did I learn?</div>
       <div class="learn-grid">
-        <div class="learn k"><span class="ic">Knowledge</span><ul><li>The 5-part model recipe</li><li>LP assumes certainty, divisibility, linearity</li><li>Optimum always lands on a corner point</li></ul></div>
-        <div class="learn s"><span class="ic">Skills</span><ul><li>Translating a word problem into math</li><li>Graphing constraints &amp; shading feasible regions</li><li>Reading the optimum off an isoprofit line</li></ul></div>
-        <div class="learn r"><span class="ic">Reflection</span><p>What surprised me: the "best" answer is never in the comfortable middle. It's always pushed to an extreme corner — which feels risky in real life but is mathematically guaranteed to be best.</p></div>
+        <div class="learn k"><span class="ic" data-i18n="lbl.know">Knowledge</span><ul><li data-i18n="p1.k1">Expected value &amp; expected monetary value (EMV)</li><li data-i18n="p1.k2">Chance nodes vs. decision nodes</li><li data-i18n="p1.k3">EV assumes risk neutrality</li></ul></div>
+        <div class="learn s"><span class="ic" data-i18n="lbl.skill">Skills</span><ul><li data-i18n="p1.s1">Structuring a choice into branches</li><li data-i18n="p1.s2">Rolling probabilities up into one number</li><li data-i18n="p1.s3">Comparing investment alternatives</li></ul></div>
+        <div class="learn r"><span class="ic" data-i18n="lbl.refl">Reflection</span><p data-i18n="p1.r">My open question: should a business ever trust EV alone? A coin-flip for $1M average can still bankrupt you on the bad outcome. That's why variance and risk preference matter as much as the average.</p></div>
       </div>
     </div>
   </div>
 </section>
 
-<!-- ============ PROJECT 2 — SIMPLEX ============ -->
 <section id="p2">
   <div class="wrap">
     <div class="proj-head reveal">
       <div class="pn">02</div>
-      <div class="proj-title"><span class="eyebrow">Chapter 6 · pp. 67–78</span><h2>The Simplex Algorithm</h2></div>
-      <span class="src-pill">Source · Reading</span>
+      <div class="proj-title"><span class="eyebrow" data-i18n="p2.eyebrow">Custom Optimization · 0-1 Knapsack</span><h2 data-i18n="p2.title">Scholarship Allocation</h2></div>
+      <span class="src-pill" data-i18n="p2.src">Source · My Own Model</span>
     </div>
-
     <div class="block prose reveal">
-      <div class="block-label">Project Overview</div>
-      <p>The graphical method dies the moment you have more than two or three variables — you can't draw a 50-dimensional polygon. Simplex is the algebra that replaces the picture. It rewrites the LP into <em>augmented form</em>, starts at the origin, and walks corner to corner, improving the objective each step.</p>
-      <p>The thing that stuck with me is <strong>why we even need an algorithm.</strong> The corners look countable — until you count them. The demo shows the combinatorial explosion that makes brute force hopeless.</p>
+      <div class="block-label" data-i18n="lbl.overview">Project Overview</div>
+      <p data-i18n-html="p2.ov1">For this one I wrote my <em>own</em> optimization problem from scratch. A university has a fixed scholarship budget and six candidates, each with a cost and an "impact score." The goal: <strong>pick the set of students that maximizes total impact without exceeding the budget.</strong></p>
+      <p data-i18n-html="p2.ov2">This is a binary (0-1) knapsack — every student is either funded (1) or not (0). Building it taught me the full modeling recipe: defining the set, parameters, decision variables, objective function, and the budget constraint.</p>
     </div>
-
     <div class="block reveal">
-      <div class="block-label">Demonstration · Interactive</div>
+      <div class="block-label" data-i18n="lbl.demoG">Demonstration · Interactive Game</div>
       <div class="demo">
-        <div class="demo-title"><span class="live"></span>Why Simplex? — Augmented Form &amp; the Explosion</div>
-        <div class="seg" id="augMode">
-          <button class="on" data-t="le">≤ constraint</button>
-          <button data-t="ge">≥ constraint</button>
-          <button data-t="eq">= constraint</button>
-        </div>
-        <div class="verdict" id="augOut" style="border-left-color:var(--cyan)"></div>
-
-        <h4 style="margin-top:26px;font-size:18px">The corner-counting trap</h4>
-        <div class="demo-grid">
+        <div class="demo-title"><span class="live"></span><span data-i18n="p2.dTitle">Beat the Optimizer — Fund the Students</span></div>
+        <h4 data-i18n="p2.dH">Pick students to maximize total impact, stay under €20,000</h4>
+        <div class="toggle-row" id="schStudents"></div>
+        <div class="demo-grid" style="margin-top:6px">
           <div>
-            <div class="ctrl"><label>Decision + slack variables <b>N = <span id="cxNv">120</span></b></label><input type="range" id="cxN" min="3" max="160" step="1" value="120"></div>
-            <div class="ctrl"><label>Constraints <b>m = <span id="cxMv">70</span></b></label><input type="range" id="cxM" min="1" max="160" step="1" value="70"></div>
             <div class="stat-row">
-              <div class="stat good"><div class="k">Basic vars</div><div class="v" id="cxBasic">—</div></div>
-              <div class="stat cyan"><div class="k">Non-basic (set 0)</div><div class="v" id="cxNon">—</div></div>
+              <div class="stat" id="schCostStat"><div class="k" data-i18n="p2.sSpend">Your spend</div><div class="v" id="schCost">€0</div></div>
+              <div class="stat good"><div class="k" data-i18n="p2.sImpact">Your impact</div><div class="v" id="schImpact">0</div></div>
+            </div>
+            <div class="stat-row" style="margin-top:10px">
+              <div class="stat cyan"><div class="k" data-i18n="p2.sOpt">Optimal impact</div><div class="v" id="schOpt">—</div></div>
+              <div class="stat amber"><div class="k" data-i18n="p2.sLeft">Budget left</div><div class="v" id="schLeft">—</div></div>
             </div>
           </div>
           <div>
-            <div class="stat"><div class="k">Possible basic solutions C(N, m)</div><div class="v" id="cxCount" style="font-size:26px;color:var(--amber)">—</div></div>
-            <div class="verdict" id="cxVerdict" style="margin-top:12px"></div>
+            <div class="verdict" id="schVerdict"></div>
+            <div style="margin-top:12px;display:flex;gap:9px;flex-wrap:wrap">
+              <button class="btn-mini" id="schClear" data-i18n="btn.clear">Clear</button>
+              <button class="btn-mini solid" id="schReveal" data-i18n="btn.revealOpt">Reveal optimal</button>
+            </div>
           </div>
         </div>
-        <p class="src-note">A "basic solution" is one corner of the feasible region. In a system with m constraints, exactly m variables are basic; the rest are forced to 0.</p>
+        <p class="src-note" data-i18n="p2.note">The optimal allocation funds everyone except student B — total impact 32.7 at exactly €20,000. That's the answer my model produced.</p>
       </div>
     </div>
-
     <div class="block reveal">
-      <div class="block-label">Evidence · From my notes</div>
+      <div class="block-label" data-i18n="lbl.evidModel">Evidence · My spreadsheet model</div>
       <div class="tbl-wrap">
         <table>
-          <caption>Three variables that make Simplex work</caption>
-          <thead><tr><th>Variable</th><th>Used for</th><th>Role</th></tr></thead>
+          <caption data-i18n="p2.t1Cap">Scholarship data &amp; the optimal decision</caption>
+          <thead><tr><th data-i18n="p2.t1H1">Student</th><th class="num" data-i18n="p2.t1H2">Scholarship (€)</th><th class="num" data-i18n="p2.t1H3">Impact score</th><th class="num" data-i18n="p2.t1H4">Funded?</th></tr></thead>
           <tbody>
-            <tr><td>Slack <code>+xₛ</code></td><td>≤ constraints</td><td>Maps unused capacity (leftover budget)</td></tr>
-            <tr><td>Surplus <code>−xₛₚ</code></td><td>≥ constraints</td><td>Tracks the amount over a requirement</td></tr>
-            <tr><td>Artificial <code>+xₐ</code></td><td>= and ≥ constraints</td><td>A "math cheat" start, penalized by −M so it's kicked out</td></tr>
+            <tr><td>A</td><td class="num">5,000</td><td class="num">8.5</td><td class="num">1</td></tr>
+            <tr><td>B</td><td class="num">7,000</td><td class="num">9.2</td><td class="num">0</td></tr>
+            <tr><td>C</td><td class="num">4,000</td><td class="num">6.8</td><td class="num">1</td></tr>
+            <tr><td>D</td><td class="num">3,000</td><td class="num">5.5</td><td class="num">1</td></tr>
+            <tr><td>E</td><td class="num">6,000</td><td class="num">7.9</td><td class="num">1</td></tr>
+            <tr><td>F</td><td class="num">2,000</td><td class="num">4.0</td><td class="num">1</td></tr>
+            <tr><td><b data-i18n="p2.totals">Totals</b></td><td class="num"><b>20,000</b></td><td class="num"><b>32.7</b></td><td class="num"><span data-i18n="p2.funded">5 funded</span></td></tr>
           </tbody>
         </table>
       </div>
       <div class="tbl-wrap" style="margin-top:16px">
         <table>
-          <caption>How Simplex moves between corners</caption>
-          <thead><tr><th>Step</th><th>What happens</th></tr></thead>
+          <caption data-i18n="p2.t2Cap">My model formulation</caption>
+          <thead><tr><th data-i18n="p2.t2H1">Component</th><th data-i18n="p2.t2H2">Definition</th></tr></thead>
           <tbody>
-            <tr><td>Entering variable</td><td>Pick the non-basic with the most negative reduced cost (best direction)</td></tr>
-            <tr><td>Leaving variable</td><td>Minimum-ratio test — how far we can go before a basic variable hits 0</td></tr>
-            <tr><td>Pivot</td><td>Row operations move the identity basis to the new corner</td></tr>
-            <tr><td>Stop</td><td>When no reduced cost is negative, the current corner is optimal</td></tr>
+            <tr><td data-i18n="p2.f1">Set</td><td class="mono">s = {A, B, C, D, E, F}</td></tr>
+            <tr><td data-i18n="p2.f2">Parameters</td><td class="mono">$ₛ, Iₛ, Budget = 20,000</td></tr>
+            <tr><td data-i18n="p2.f3">Decision variable</td><td class="mono">xₛ = 1 if funded, else 0</td></tr>
+            <tr><td data-i18n="p2.f4">Objective</td><td class="mono">max Z = Σ Iₛ·xₛ</td></tr>
+            <tr><td data-i18n="p2.f5">Constraint</td><td class="mono">Σ $ₛ·xₛ ≤ 20,000</td></tr>
           </tbody>
         </table>
       </div>
-      <p class="src-note">Recreated from pp. 67–78. For 50 variables &amp; 70 constraints there are ≈1.8 × 10³⁴ possible corners.</p>
+      <p class="src-note" data-i18n="p2.note2">Recreated from my spreadsheet. The twist: B has the highest single impact (9.2) but its high cost crowds out two better-value students.</p>
     </div>
-
     <div class="block reveal">
-      <div class="block-label">What did I learn?</div>
+      <div class="block-label" data-i18n="lbl.learn">What did I learn?</div>
       <div class="learn-grid">
-        <div class="learn k"><span class="ic">Knowledge</span><ul><li>Augmented form turns ≤/≥/= into equalities</li><li>m basic, N−m non-basic variables</li><li>The tableau is just the system stored as a grid</li></ul></div>
-        <div class="learn s"><span class="ic">Skills</span><ul><li>Converting mixed constraints to standard form</li><li>Identifying basic variables from a tableau</li><li>Reasoning about combinatorial complexity</li></ul></div>
-        <div class="learn r"><span class="ic">Reflection</span><p>I confused myself on why an equality still needs an artificial variable — until I realized <code>0 = 36</code> is impossible, so you need a placeholder just to start the math somewhere legal.</p></div>
+        <div class="learn k"><span class="ic" data-i18n="lbl.know">Knowledge</span><ul><li data-i18n="p2.k1">The full set / parameter / variable / objective / constraint recipe</li><li data-i18n="p2.k2">0-1 knapsack structure</li><li data-i18n="p2.k3">The highest-value item isn't always chosen</li></ul></div>
+        <div class="learn s"><span class="ic" data-i18n="lbl.skill">Skills</span><ul><li data-i18n="p2.s1">Writing a model from a blank page</li><li data-i18n="p2.s2">Encoding a budget as a constraint</li><li data-i18n="p2.s3">Validating against a spreadsheet</li></ul></div>
+        <div class="learn r"><span class="ic" data-i18n="lbl.refl">Reflection</span><p data-i18n="p2.r">The surprise was B. It has the best individual impact, yet funding it is a mistake — its cost steals budget from C and others. Optimization is about the whole set, not the best single item.</p></div>
       </div>
     </div>
   </div>
 </section>
 
-<!-- ============ PROJECT 3 — LINEARIZATION ============ -->
 <section id="p3">
   <div class="wrap">
     <div class="proj-head reveal">
       <div class="pn">03</div>
-      <div class="proj-title"><span class="eyebrow">Chapter 5 · pp. 45–55</span><h2>Linearization Techniques</h2></div>
-      <span class="src-pill">Source · Reading</span>
+      <div class="proj-title"><span class="eyebrow" data-i18n="p3.eyebrow">May the 4th · Applied Case Study</span><h2 data-i18n="p3.title">Management Science in Star Wars</h2></div>
+      <span class="src-pill" data-i18n="p3.src">Source · Group Case Study</span>
     </div>
-
     <div class="block prose reveal">
-      <div class="block-label">Project Overview</div>
-      <p>Real problems are full of logic that isn't linear: "only pay this cost <em>if</em> we open the factory," "this can't run <em>unless</em> that finishes first," products of decisions, absolute values. But Simplex and Branch &amp; Bound only speak linear.</p>
-      <p>So we cheat — cleverly. <strong>Auxiliary binary variables and the Big-M constant let us encode conditional logic as plain inequalities.</strong> The demo is a little logic lab: flip the switches and watch the math enforce the rule.</p>
+      <div class="block-label" data-i18n="lbl.overview">Project Overview</div>
+      <p data-i18n-html="p3.ov1">For our "May the 4th" project, my scene was the Rebels' arrival and patrol on the frozen planet Hoth. What stood out wasn't the action — it was the <em>question of why they were even there.</em> The galaxy is full of comfortable worlds, yet they picked one of the harshest planets imaginable.</p>
+      <p data-i18n-html="p3.ov2">That's a <strong>management decision</strong>: the Rebels chose <em>security over comfort.</em> Through a Management Science lens it's a mix of location selection, resource allocation, and risk management — Hoth's isolation cuts detection risk, but forces them to run a hidden base that must operate continuously.</p>
     </div>
-
     <div class="block reveal">
-      <div class="block-label">Demonstration · Interactive</div>
+      <div class="block-label" data-i18n="lbl.demoI">Demonstration · Interactive</div>
       <div class="demo">
-        <div class="demo-title"><span class="live"></span>The Linearization Lab</div>
-        <div class="seg" id="linMode">
-          <button class="on" data-t="prod">Product of binaries</button>
-          <button data-t="bigm">Big-M switch</button>
-          <button data-t="abs">Absolute value</button>
-        </div>
-
-        <!-- product -->
-        <div id="linProd">
-          <h4 style="font-size:18px">Linearizing <code>z = x₁ · x₂</code> (both binary)</h4>
-          <div class="demo-grid">
-            <div>
-              <p class="src-note" style="margin-bottom:10px">Flip the two binary inputs:</p>
-              <div class="toggle-row">
-                <button class="tgl" id="lpx1">x₁ = <span class="px">0</span></button>
-                <button class="tgl" id="lpx2">x₂ = <span class="px">0</span></button>
-              </div>
-              <div class="stat-row"><div class="stat good"><div class="k">Forced value of z</div><div class="v" id="lpz">0</div></div></div>
-            </div>
-            <div>
-              <p class="src-note" style="margin-bottom:8px">Three constraints force z to behave like a product:</p>
-              <div class="verdict" id="lpConstraints" style="border-left-color:var(--cyan);font-family:'IBM Plex Mono',monospace;font-size:13px"></div>
-            </div>
+        <div class="demo-title"><span class="live"></span><span data-i18n="p3.dTitle">Base-Location Decision Matrix</span></div>
+        <h4 data-i18n="p3.dH">Weight what matters — see which planet the Rebels should pick</h4>
+        <div class="demo-grid">
+          <div>
+            <p class="src-note" style="margin-bottom:12px" data-i18n="p3.dNote">Slide the weights toward what you value. A harsh hideout (Hoth) vs. a comfortable world:</p>
+            <div class="ctrl"><label><span data-i18n="p3.w0">Secrecy / low detection</span> <b><span id="w0v">9</span></b></label><input type="range" id="w0" min="0" max="10" step="1" value="9"></div>
+            <div class="ctrl"><label><span data-i18n="p3.w1">Survivability / comfort</span> <b><span id="w1v">5</span></b></label><input type="range" id="w1" min="0" max="10" step="1" value="5"></div>
+            <div class="ctrl"><label><span data-i18n="p3.w2">Natural defensibility</span> <b><span id="w2v">8</span></b></label><input type="range" id="w2" min="0" max="10" step="1" value="8"></div>
+            <div class="ctrl"><label><span data-i18n="p3.w3">Ease of operations</span> <b><span id="w3v">3</span></b></label><input type="range" id="w3" min="0" max="10" step="1" value="3"></div>
+          </div>
+          <div>
+            <svg class="chart" id="swChart" viewBox="0 0 320 200"></svg>
+            <div class="verdict" id="swVerdict"></div>
           </div>
         </div>
-
-        <!-- big-m -->
-        <div id="linBigm" style="display:none">
-          <h4 style="font-size:18px">The Big-M switch</h4>
-          <div class="demo-grid">
-            <div>
-              <p class="src-note" style="margin-bottom:10px">Constraint: <code>A ≤ B + M·(1 − y)</code></p>
-              <div class="toggle-row"><button class="tgl" id="bmY">y = <span class="px">0</span></button></div>
-            </div>
-            <div><div class="verdict" id="bmOut"></div></div>
-          </div>
-        </div>
-
-        <!-- abs -->
-        <div id="linAbs" style="display:none">
-          <h4 style="font-size:18px">Linearizing <code>|x − y|</code></h4>
-          <div class="ctrl"><label>x − y <b><span id="absDv">3</span></b></label><input type="range" id="absD" min="-10" max="10" step="1" value="3"></div>
-          <div class="stat-row" style="max-width:340px">
-            <div class="stat cyan"><div class="k">x − y</div><div class="v" id="absRaw">3</div></div>
-            <div class="stat good"><div class="k">|x − y| = d</div><div class="v" id="absVal">3</div></div>
-          </div>
-          <div class="verdict" id="absOut"></div>
-        </div>
+        <p class="src-note" data-i18n="p3.note">A multi-criteria decision matrix scores each option as a weighted average. Default weights favour security — and Hoth wins, exactly as the Rebels chose. Crank up comfort/ease and the temperate world takes over.</p>
       </div>
     </div>
-
     <div class="block reveal">
-      <div class="block-label">Evidence · From my notes</div>
+      <div class="block-label" data-i18n="lbl.evidAnalysis">Evidence · My analysis</div>
       <div class="tbl-wrap">
         <table>
-          <caption>The linearization toolkit</caption>
-          <thead><tr><th>Technique</th><th>Trick</th><th>Where it shows up</th></tr></thead>
+          <caption data-i18n="p3.t1Cap">Why Hoth? — the trade-off the Rebels made</caption>
+          <thead><tr><th data-i18n="p3.t1H1">Benefit of Hoth</th><th data-i18n="p3.t1H2">New risk it creates</th></tr></thead>
           <tbody>
-            <tr><td>Fixed charge</td><td>Binary "switch" turns a cost on only if an action is taken</td><td>Aircraft R&amp;D, bin packing</td></tr>
-            <tr><td>Product of binaries</td><td>Add z with z≤x₁, z≤x₂, z≥x₁+x₂−1</td><td>Gate Assignment Problem</td></tr>
-            <tr><td>Absolute value</td><td>Auxiliary variable + Big-M (two pinned scenarios)</td><td>Distance / deviation models</td></tr>
-            <tr><td>Piecewise linear</td><td>Split a curve into segments, each with a binary indicator</td><td>Approximating non-linear cost</td></tr>
-            <tr><td>If-else</td><td>Make a constraint redundant when its condition is off</td><td>Time-precedence routing</td></tr>
+            <tr><td data-i18n="p3.r1a">Low population → less detection</td><td data-i18n="p3.r1b">Patrol members can disappear (Luke getting stranded)</td></tr>
+            <tr><td data-i18n="p3.r2a">Remote routes → less enemy activity</td><td data-i18n="p3.r2b">Rescue missions become difficult</td></tr>
+            <tr><td data-i18n="p3.r3a">Harsh conditions discourage invasion</td><td data-i18n="p3.r3b">Weather interrupts operations</td></tr>
+            <tr><td data-i18n="p3.r4a">Environment acts as natural defense</td><td data-i18n="p3.r4b">Energy demand becomes extremely high</td></tr>
           </tbody>
         </table>
       </div>
-      <p class="src-note">Recreated from Chapter 5 notes (pp. 45–55). The Gate Assignment Problem can hit ≈50 million variables — scalability is the catch.</p>
+      <div class="tbl-wrap" style="margin-top:16px">
+        <table>
+          <caption data-i18n="p3.t2Cap">The hidden management system the base must run</caption>
+          <thead><tr><th data-i18n="p3.t2H1">Resource to manage</th><th data-i18n="p3.t2H2">Management Science angle</th></tr></thead>
+          <tbody>
+            <tr><td data-i18n="p3.m1a">Heating &amp; energy systems</td><td data-i18n="p3.m1b">Resource allocation under scarcity</td></tr>
+            <tr><td data-i18n="p3.m2a">Food &amp; medical supplies</td><td data-i18n="p3.m2b">Inventory for survival</td></tr>
+            <tr><td data-i18n="p3.m3a">Patrol &amp; monitoring</td><td data-i18n="p3.m3b">Risk management &amp; early warning</td></tr>
+            <tr><td data-i18n="p3.m4a">Communication &amp; rescue</td><td data-i18n="p3.m4b">Contingency planning</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="src-note" data-i18n="p3.note2">From my "Luke the Explorer" section of the group project. (No film images reproduced — the analysis is my own.)</p>
     </div>
-
     <div class="block reveal">
-      <div class="block-label">What did I learn?</div>
+      <div class="block-label" data-i18n="lbl.learn">What did I learn?</div>
       <div class="learn-grid">
-        <div class="learn k"><span class="ic">Knowledge</span><ul><li>Big-M acts as an on/off switch for constraints</li><li>Binary products need exactly 3 constraints</li><li>Piecewise is only an approximation</li></ul></div>
-        <div class="learn s"><span class="ic">Skills</span><ul><li>Encoding logic as inequalities</li><li>Choosing M large enough but not huge</li><li>Trading accuracy vs. solve time</li></ul></div>
-        <div class="learn r"><span class="ic">Reflection</span><p>Most surprising: M is dangerous. Too small and the switch never turns off; too large and it wrecks the solver's numerical stability. The "magic constant" needs real care.</p></div>
+        <div class="learn k"><span class="ic" data-i18n="lbl.know">Knowledge</span><ul><li data-i18n="p3.k1">Multi-criteria / location-selection decisions</li><li data-i18n="p3.k2">Security vs. comfort as a real trade-off</li><li data-i18n="p3.k3">Every choice spawns new risks to manage</li></ul></div>
+        <div class="learn s"><span class="ic" data-i18n="lbl.skill">Skills</span><ul><li data-i18n="p3.s1">Building a weighted decision matrix</li><li data-i18n="p3.s2">Spotting MS problems in unexpected places</li><li data-i18n="p3.s3">Framing a story as a management system</li></ul></div>
+        <div class="learn r"><span class="ic" data-i18n="lbl.refl">Reflection</span><p data-i18n="p3.r">The irony I loved: after choosing the most miserable planet possible for secrecy, the Empire still finds them almost immediately. Optimizing one objective doesn't protect you from the variable you didn't model.</p></div>
       </div>
     </div>
   </div>
 </section>
 
-<!-- ============ PROJECT 4 — BRANCH & BOUND ============ -->
 <section id="p4">
   <div class="wrap">
     <div class="proj-head reveal">
       <div class="pn">04</div>
-      <div class="proj-title"><span class="eyebrow">Chapter 7 · Integer Programming</span><h2>Branch &amp; Bound</h2></div>
-      <span class="src-pill">Source · Activity &amp; Example</span>
+      <div class="proj-title"><span class="eyebrow" data-i18n="p4.eyebrow">Integer Programming</span><h2 data-i18n="p4.title">Branch &amp; Bound</h2></div>
+      <span class="src-pill" data-i18n="p4.src">Source · Activity &amp; Models</span>
     </div>
-
     <div class="block prose reveal">
-      <div class="block-label">Project Overview</div>
-      <p>Simplex happily tells you to buy <code>3.6</code> trucks. Useless. <strong>Branch &amp; Bound finds the best whole-number answer</strong> by relaxing the integer rule, solving the easy continuous version, then branching on any fractional variable — "what if we round it down vs. up?" — and pruning branches that can't beat the best answer so far.</p>
-      <p>The textbook's example is building a pizza under a €13 budget. So the demo is a game: <em>can you pick toppings as well as the solver?</em></p>
+      <div class="block-label" data-i18n="lbl.overview">Project Overview</div>
+      <p data-i18n-html="p4.ov1">When decisions must be whole (buy a topping or don't — no half-toppings), we use <strong>Branch &amp; Bound.</strong> It relaxes the problem to allow fractions, solves that easy version for an upper bound, then <em>branches</em> on a fractional variable into "yes" and "no" sub-problems, pruning any branch that can't beat the best answer so far.</p>
+      <p data-i18n-html="p4.ov2">I built this twice: as the in-class <em>pizza optimizer</em> (a 0-1 knapsack) and as a decision tree mapping good choices to a successful outcome and bad choices to failure. The demo lets you race the solver.</p>
     </div>
-
     <div class="block reveal">
-      <div class="block-label">Demonstration · Interactive Game</div>
+      <div class="block-label" data-i18n="lbl.demoG">Demonstration · Interactive Game</div>
       <div class="demo">
-        <div class="demo-title"><span class="live"></span>Beat Branch &amp; Bound — Build-a-Pizza Knapsack</div>
-        <h4>Pick toppings to maximize satisfaction, stay under €13</h4>
+        <div class="demo-title"><span class="live"></span><span data-i18n="p4.dTitle">Beat Branch &amp; Bound — Pizza Optimizer</span></div>
+        <h4 data-i18n="p4.dH">Pick toppings to maximize satisfaction, stay under €7</h4>
         <div class="toggle-row" id="pizzaToppings"></div>
         <div class="demo-grid" style="margin-top:6px">
           <div>
             <div class="stat-row">
-              <div class="stat" id="pizzaCostStat"><div class="k">Your cost</div><div class="v" id="pizzaCost">€0</div></div>
-              <div class="stat good"><div class="k">Your satisfaction</div><div class="v" id="pizzaSat">0</div></div>
+              <div class="stat" id="pizzaCostStat"><div class="k" data-i18n="p4.sCost">Your cost</div><div class="v" id="pizzaCost">€0</div></div>
+              <div class="stat good"><div class="k" data-i18n="p4.sSat">Your satisfaction</div><div class="v" id="pizzaSat">0</div></div>
             </div>
             <div class="stat-row" style="margin-top:10px">
-              <div class="stat amber"><div class="k">Relaxation (upper bound)</div><div class="v" id="pizzaRelax">—</div></div>
-              <div class="stat cyan"><div class="k">B&amp;B optimum</div><div class="v" id="pizzaOpt">—</div></div>
+              <div class="stat amber"><div class="k" data-i18n="p4.sRelax">Relaxation (bound)</div><div class="v" id="pizzaRelax">—</div></div>
+              <div class="stat cyan"><div class="k" data-i18n="p4.sOpt">B&amp;B optimum</div><div class="v" id="pizzaOpt">—</div></div>
             </div>
           </div>
           <div>
             <div class="verdict" id="pizzaVerdict"></div>
             <div style="margin-top:12px;display:flex;gap:9px;flex-wrap:wrap">
-              <button class="btn-mini" id="pizzaClear">Clear</button>
-              <button class="btn-mini solid" id="pizzaReveal">Reveal B&amp;B answer</button>
+              <button class="btn-mini" id="pizzaClear" data-i18n="btn.clear">Clear</button>
+              <button class="btn-mini solid" id="pizzaReveal" data-i18n="btn.revealBB">Reveal B&amp;B answer</button>
             </div>
           </div>
         </div>
-        <p class="src-note">The relaxation lets you take fractions of toppings (an upper bound you can never reach); B&amp;B closes the gap to the best whole-topping pizza. The distance between them is the <b>optimality gap</b>.</p>
+        <p class="src-note" data-i18n="p4.note">The relaxation allows fractional toppings (an upper bound you can't reach); B&amp;B closes the gap to the best whole-topping pizza. Fun fact: my in-class manual pick scored 25.6 — the optimum is 26.0.</p>
       </div>
     </div>
-
     <div class="block reveal">
-      <div class="block-label">Evidence · From my notes</div>
-      <div class="tbl-wrap">
-        <table>
-          <caption>How Branch & Bound tracks its search</caption>
-          <thead><tr><th>Metric</th><th>Meaning</th></tr></thead>
-          <tbody>
-            <tr><td>Best Bound</td><td>Best objective among unexplored nodes — an ideal, maybe unreachable, target</td></tr>
-            <tr><td>Best Incumbent</td><td>Best whole-number solution actually found so far</td></tr>
-            <tr><td>Optimality Gap</td><td>Distance between the two; proven optimal when it hits 0%</td></tr>
-          </tbody>
-        </table>
+      <div class="block-label" data-i18n="lbl.evidTree">Evidence · My decision trees</div>
+      <div class="demo" style="background:var(--bg)">
+        <div class="demo-title" data-i18n="p4.treeTitle">Pizza decision tree — good path vs. bad path</div>
+        <svg class="chart" id="bbTree" viewBox="0 0 520 320" style="background:transparent;border:none"></svg>
       </div>
-      <div class="tbl-wrap" style="margin-top:16px">
-        <table>
-          <caption>Fathoming — when to stop exploring a branch</caption>
-          <thead><tr><th>Rule</th><th>Trigger</th></tr></thead>
-          <tbody>
-            <tr><td>Infeasibility</td><td>The subproblem has no possible solution</td></tr>
-            <tr><td>Integrality</td><td>The node already gives a whole-number answer</td></tr>
-            <tr><td>Bounding</td><td>Its best possible value is already worse than the incumbent</td></tr>
-          </tbody>
-        </table>
+      <div class="casebox" style="margin-top:16px">
+        <div class="src" data-i18n="p4.convSrc">Second model · The Convoy Scout Team</div>
+        <h5 data-i18n="p4.convH">A branching scenario with two endings</h5>
+        <p class="prose" data-i18n-html="p4.convP">A settlement finds an abandoned convoy. The Level-1 decision is to send a small scout team. Branch one: the scouts secretly follow the rival leader through the tunnels undetected, find the enemy base, and return with safe routes — a <b>successful path.</b> Branch two: rival guards spot them, the scouts are chased through a collapsing subway, and the rivals reinforce the convoy — a <b>failed attempt.</b> Same root, two very different bounded outcomes.</p>
       </div>
-      <p class="src-note">From Chapter 7. In the book's pizza, a fractional 0.25 eggplant forced the first branch; it closed at a 0% gap once all nodes were explored or fathomed.</p>
+      <p class="src-note" data-i18n="p4.note2">I also implemented the same pizza problem with continuous (decimal) decision variables instead of binary [0,1] to see how the relaxation behaves.</p>
     </div>
-
     <div class="block reveal">
-      <div class="block-label">What did I learn?</div>
+      <div class="block-label" data-i18n="lbl.learn">What did I learn?</div>
       <div class="learn-grid">
-        <div class="learn k"><span class="ic">Knowledge</span><ul><li>Linear relaxation gives a bound</li><li>Branching splits on a fractional variable</li><li>Fathoming prunes hopeless branches</li></ul></div>
-        <div class="learn s"><span class="ic">Skills</span><ul><li>Solving 0-1 knapsack problems</li><li>Reading an optimality gap</li><li>Backtracking vs. jumptracking strategies</li></ul></div>
-        <div class="learn r"><span class="ic">Reflection</span><p>The clever part isn't finding the answer — it's <i>proving</i> nothing better exists by killing whole branches early. That pruning is what makes huge integer problems solvable at all.</p></div>
+        <div class="learn k"><span class="ic" data-i18n="lbl.know">Knowledge</span><ul><li data-i18n="p4.k1">Relaxation gives an upper bound</li><li data-i18n="p4.k2">Branching splits on a fractional variable</li><li data-i18n="p4.k3">Fathoming prunes hopeless branches</li></ul></div>
+        <div class="learn s"><span class="ic" data-i18n="lbl.skill">Skills</span><ul><li data-i18n="p4.s1">Solving 0-1 knapsack problems</li><li data-i18n="p4.s2">Drawing a decision/search tree</li><li data-i18n="p4.s3">Reading an optimality gap</li></ul></div>
+        <div class="learn r"><span class="ic" data-i18n="lbl.refl">Reflection</span><p data-i18n="p4.r">The eye-opener: my careful manual pizza pick (25.6) lost to the solver (26.0). Human intuition is good, but it quietly leaves value on the table — the whole point of B&amp;B is proving you found the best.</p></div>
       </div>
     </div>
   </div>
 </section>
 
-<!-- ============ PROJECT 5 — TSP ============ -->
 <section id="p5">
   <div class="wrap">
     <div class="proj-head reveal">
       <div class="pn">05</div>
-      <div class="proj-title"><span class="eyebrow">In-class activity · Networks</span><h2>Networks &amp; the Traveling Salesman</h2></div>
-      <span class="src-pill">Source · Hand-Solved Activity</span>
+      <div class="proj-title"><span class="eyebrow" data-i18n="p5.eyebrow">In-class activity · Networks</span><h2 data-i18n="p5.title">Networks &amp; the Traveling Salesman</h2></div>
+      <span class="src-pill" data-i18n="p5.src">Source · Hand-Solved Activity</span>
     </div>
-
     <div class="block prose reveal">
-      <div class="block-label">Project Overview</div>
-      <p>This project is the delivery-routing problem I worked out by hand with just paper and a pencil. A driver leaves the warehouse, must visit four towns exactly once, and return — <strong>minimizing total distance.</strong> It's the classic Traveling Salesman Problem, where towns are <em>nodes</em> and roads are weighted <em>arcs</em>.</p>
-      <p>With 5 nodes there are <code>(5−1)! = 24</code> possible tours. I found the minimum was <strong>25</strong>, with four tours tying for it. The demo lets you try to find that route yourself, then closes a road and watches the optimum jump to 30.</p>
+      <div class="block-label" data-i18n="lbl.overview">Project Overview</div>
+      <p data-i18n-html="p5.ov1">This is the delivery-routing problem I worked out with just paper and a pencil. A driver leaves the warehouse, must visit four towns exactly once, and return — <strong>minimizing total distance.</strong> It's the classic Traveling Salesman Problem, where towns are <em>nodes</em> and roads are weighted <em>arcs.</em></p>
+      <p data-i18n-html="p5.ov2">With 5 nodes there are <code>(5−1)! = 24</code> possible tours. I found the minimum was <strong>25</strong>, with four tours tying for it. The demo lets you try to find that route yourself, then closes a road and watches the optimum jump to 30.</p>
     </div>
-
     <div class="block reveal">
-      <div class="block-label">Demonstration · Interactive Game</div>
+      <div class="block-label" data-i18n="lbl.demoG">Demonstration · Interactive Game</div>
       <div class="demo">
-        <div class="demo-title"><span class="live"></span>Delivery Route Optimizer — Can you hit 25?</div>
-        <h4>Click towns to build a tour from the warehouse and back</h4>
+        <div class="demo-title"><span class="live"></span><span data-i18n="p5.dTitle">Delivery Route Optimizer — Can you hit 25?</span></div>
+        <h4 data-i18n="p5.dH">Click towns to build a tour from the warehouse and back</h4>
         <div class="demo-grid">
           <div>
             <svg class="chart" id="tspMap" viewBox="0 0 340 300" style="cursor:pointer"></svg>
-            <div class="legend"><span><i style="background:#a8e83a"></i> your route</span><span><i style="background:#36444f"></i> available road</span></div>
+            <div class="legend"><span><i style="background:var(--lime)"></i> <span data-i18n="p5.lgRoute">your route</span></span><span><i style="background:var(--line-2)"></i> <span data-i18n="p5.lgRoad">available road</span></span></div>
           </div>
           <div>
-            <label style="font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--text-soft)">Your route:</label>
+            <label style="font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--text-soft)" data-i18n="p5.yourRoute">Your route:</label>
             <div class="route-chips" id="tspRoute"></div>
             <div class="stat-row">
-              <div class="stat" id="tspCostStat"><div class="k">Your distance</div><div class="v" id="tspCost">—</div></div>
-              <div class="stat cyan"><div class="k">Optimal</div><div class="v" id="tspOpt">—</div></div>
+              <div class="stat" id="tspCostStat"><div class="k" data-i18n="p5.sDist">Your distance</div><div class="v" id="tspCost">—</div></div>
+              <div class="stat cyan"><div class="k" data-i18n="p5.sOpt">Optimal</div><div class="v" id="tspOpt">—</div></div>
             </div>
             <div class="verdict" id="tspVerdict"></div>
             <div style="margin-top:12px;display:flex;gap:9px;flex-wrap:wrap">
-              <button class="btn-mini" id="tspReset">Reset route</button>
-              <button class="tgl" id="tspCloseCD">Close road C–D</button>
+              <button class="btn-mini" id="tspReset" data-i18n="btn.reset">Reset route</button>
+              <button class="tgl" id="tspCloseCD"></button>
             </div>
           </div>
         </div>
-        <p class="src-note">Built directly from my distance table. Brute force checks all 24 tours instantly — but that's <code>(n−1)!</code>, so it explodes fast for bigger maps (the whole reason TSP is hard).</p>
+        <p class="src-note" data-i18n-html="p5.note">Built directly from my distance table. Brute force checks all 24 tours instantly — but that's <code>(n−1)!</code>, so it explodes fast for bigger maps (the whole reason TSP is hard).</p>
       </div>
     </div>
-
     <div class="block reveal">
-      <div class="block-label">Evidence · My hand-solved answers</div>
+      <div class="block-label" data-i18n="lbl.evidHand">Evidence · My hand-solved answers</div>
       <div class="tbl-wrap">
         <table>
-          <caption>Delivery network — distance table</caption>
-          <thead><tr><th>From \ To</th><th class="num">WH</th><th class="num">A</th><th class="num">B</th><th class="num">C</th><th class="num">D</th></tr></thead>
+          <caption data-i18n="p5.t1Cap">Delivery network — distance table</caption>
+          <thead><tr><th data-i18n="p5.t1H1">From \ To</th><th class="num">WH</th><th class="num">A</th><th class="num">B</th><th class="num">C</th><th class="num">D</th></tr></thead>
           <tbody>
             <tr><td>WH</td><td class="num">—</td><td class="num">6</td><td class="num">8</td><td class="num">7</td><td class="num">10</td></tr>
             <tr><td>A</td><td class="num">6</td><td class="num">—</td><td class="num">4</td><td class="num">3</td><td class="num">7</td></tr>
@@ -685,305 +614,319 @@
       </div>
       <div class="tbl-wrap" style="margin-top:16px">
         <table>
-          <caption>What I found by hand</caption>
-          <thead><tr><th>Question</th><th>Answer</th></tr></thead>
+          <caption data-i18n="p5.t2Cap">What I found by hand</caption>
+          <thead><tr><th data-i18n="p5.t2H1">Question</th><th data-i18n="p5.t2H2">Answer</th></tr></thead>
           <tbody>
-            <tr><td>Lowest cost (all roads open)</td><td class="mono">25 — e.g. WH→A→B→D→C→WH</td></tr>
-            <tr><td>Lowest cost (road C–D closed)</td><td class="mono">30 — e.g. WH→A→C→B→D→WH</td></tr>
-            <tr><td>Tours tied for the minimum</td><td class="mono">4 (2 cycles, each in both directions)</td></tr>
-            <tr><td>How to find them all</td><td>A decision tree — Branch &amp; Bound</td></tr>
+            <tr><td data-i18n="p5.q1">Lowest cost (all roads open)</td><td class="mono">25 — WH→A→B→D→C→WH</td></tr>
+            <tr><td data-i18n="p5.q2">Lowest cost (road C–D closed)</td><td class="mono">30 — WH→A→C→B→D→WH</td></tr>
+            <tr><td data-i18n="p5.q3">Tours tied for the minimum</td><td class="mono" data-i18n="p5.a3">4 (2 cycles, both directions)</td></tr>
+            <tr><td data-i18n="p5.q4">How to find them all</td><td data-i18n="p5.a4">A decision tree — Branch &amp; Bound</td></tr>
           </tbody>
         </table>
       </div>
-      <p class="src-note">From the May 25 TSP activity — solved with brain, paper, and pencil first.</p>
+      <p class="src-note" data-i18n="p5.note2">From the TSP activity — solved with brain, paper, and pencil first. (The extension scaled this up to a 7-node network with E and F.)</p>
     </div>
-
     <div class="block reveal">
-      <div class="block-label">What did I learn?</div>
+      <div class="block-label" data-i18n="lbl.learn">What did I learn?</div>
       <div class="learn-grid">
-        <div class="learn k"><span class="ic">Knowledge</span><ul><li>Nodes &amp; arcs; Hamiltonian cycles</li><li>(n−1)! tours grows factorially</li><li>Optimization often has multiple optima</li></ul></div>
-        <div class="learn s"><span class="ic">Skills</span><ul><li>Building a network from a distance matrix</li><li>Brute-force vs. smart search (B&amp;B)</li><li>Re-solving when a constraint changes</li></ul></div>
-        <div class="learn r"><span class="ic">Reflection</span><p>Doing it by hand first made the explosion real — 24 tours was already tedious. Realizing real delivery fleets face billions of routes is what sold me on why OR exists.</p></div>
+        <div class="learn k"><span class="ic" data-i18n="lbl.know">Knowledge</span><ul><li data-i18n="p5.k1">Nodes &amp; arcs; Hamiltonian cycles</li><li data-i18n="p5.k2">(n−1)! tours grows factorially</li><li data-i18n="p5.k3">Optimization often has multiple optima</li></ul></div>
+        <div class="learn s"><span class="ic" data-i18n="lbl.skill">Skills</span><ul><li data-i18n="p5.s1">Building a network from a distance matrix</li><li data-i18n="p5.s2">Brute-force vs. smart search (B&amp;B)</li><li data-i18n="p5.s3">Re-solving when a road is removed</li></ul></div>
+        <div class="learn r"><span class="ic" data-i18n="lbl.refl">Reflection</span><p data-i18n="p5.r">Doing it by hand first made the explosion real — 24 tours was already tedious. Realizing real delivery fleets face billions of routes is what sold me on why OR exists.</p></div>
       </div>
     </div>
   </div>
 </section>
 
-<!-- ============ REFLECTION ============ -->
 <section id="reflection">
   <div class="wrap">
-    <div class="proj-head reveal"><div class="proj-title"><span class="eyebrow">Closing</span><h2>Final Reflection</h2></div></div>
+    <div class="proj-head reveal"><div class="proj-title"><span class="eyebrow" data-i18n="ref.eyebrow">Closing</span><h2 data-i18n="ref.title">Final Reflection</h2></div></div>
     <div class="reflect-grid">
-      <div class="ref reveal"><div class="q">Most interesting</div><h4>Networks &amp; the TSP</h4><p>Solving the delivery route by hand, then seeing four different tours tie at exactly 25, made optimization feel like a puzzle rather than a formula. It's the project I most wanted to turn into a game.</p></div>
-      <div class="ref reveal"><div class="q">Most challenging</div><h4>The Simplex Algorithm</h4><p>The jump from a picture I could see to pure algebra — tableaus, pivoting, entering and leaving variables — was the hardest leap. The minimum-ratio test and artificial variables took real effort to internalize.</p></div>
-      <div class="ref reveal"><div class="q">Most valuable</div><h4>Linear Optimization modeling</h4><p>Everything else builds on it. Being able to read any business problem and immediately ask "what are the variables, the objective, the constraints?" is a skill I'll use far beyond this course.</p></div>
-      <div class="ref reveal"><div class="q">How my understanding changed</div><h4>From answers to proofs</h4><p>I started thinking optimization was about getting <i>an</i> answer. I finished understanding it's about proving an answer is the <i>best</i> — bounding, fathoming, and corner-walking are all about certainty, not just speed.</p></div>
-      <div class="ref reveal"><div class="q">Skills developed</div><h4>Modeling, geometry &amp; algorithms</h4><p>Formulating models, solving them graphically and algebraically, linearizing messy logic, and reasoning about why brute force fails. Plus turning each idea into a working interactive solver.</p></div>
+      <div class="ref reveal"><div class="q" data-i18n="ref.q1">Most interesting</div><h4 data-i18n="ref.h1">May the 4th: Star Wars</h4><p data-i18n="ref.p1">Reading Hoth as a management decision was the most fun I had all semester. It proved that resource allocation, risk, and location-selection problems hide everywhere — even in a movie about space wizards.</p></div>
+      <div class="ref reveal"><div class="q" data-i18n="ref.q2">Most challenging</div><h4 data-i18n="ref.h2">Branch &amp; Bound</h4><p data-i18n="ref.p2">Holding the whole search tree in my head — relaxing, branching, bounding, and fathoming — was the hardest leap. Drawing it as a decision tree with success/failure endings made it click.</p></div>
+      <div class="ref reveal"><div class="q" data-i18n="ref.q3">Most valuable</div><h4 data-i18n="ref.h3">Scholarship Optimization</h4><p data-i18n="ref.p3">Writing my own model end-to-end — set, parameters, variables, objective, constraint — is the skill I'll reuse most. Once you can formulate a problem, the solver does the rest.</p></div>
+      <div class="ref reveal"><div class="q" data-i18n="ref.q4">How my understanding changed</div><h4 data-i18n="ref.h4">From math to decisions</h4><p data-i18n="ref.p4">I started thinking this was a math class. I finished seeing it as a way to make real choices under budgets and uncertainty — when to invest, who to fund, where to hide, which road to take.</p></div>
+      <div class="ref reveal"><div class="q" data-i18n="ref.q5">Skills developed</div><h4 data-i18n="ref.h5">Modeling &amp; decision analysis</h4><p data-i18n="ref.p5">Expected value, knapsack formulation, multi-criteria decision matrices, network routing — and turning each into an interactive solver people can actually use.</p></div>
     </div>
   </div>
 </section>
 
 <footer>
   <div class="wrap">
-    <div class="brand"><span class="dot"></span>Samandar</div>
-    <p>Management Science &amp; Operations Research · Course Portfolio · 2026</p>
-    <p style="margin-top:8px;opacity:.7">Static site · HTML · CSS · JavaScript · hosted on GitHub Pages</p>
+    <div class="brand"><span class="dot"></span><span>Samandar</span></div>
+    <p data-i18n="foot.1">Management Science &amp; Operations Research · Course Portfolio · 2026</p>
+    <p style="margin-top:8px;opacity:.7" data-i18n="foot.2">Static site · HTML · CSS · JavaScript · hosted on GitHub Pages</p>
   </div>
 </footer>
 
 <script>
 const $=id=>document.getElementById(id);
-const C={bg:'#0c1016',panel:'#11171f',line:'#28333f',line2:'#36444f',text:'#e7eef5',soft:'#93a2b3',lime:'#a8e83a',cyan:'#3fc0f0',amber:'#f5b13d',red:'#f4756a',violet:'#b794f6'};
-function trackFill(el){const min=+el.min,max=+el.max;el.style.setProperty('--p',((+el.value-min)/(max-min))*100+'%');}
+function getC(){const s=getComputedStyle(document.body),g=v=>s.getPropertyValue(v).trim();
+  return{bg:g('--bg'),panel:g('--bg-2'),line:g('--line'),line2:g('--line-2'),text:g('--text'),soft:g('--text-soft'),lime:g('--lime'),cyan:g('--cyan'),amber:g('--amber'),red:g('--red'),violet:g('--violet')};}
+var LANG='en';
+function tr(en,ru,uz){return LANG==='ru'?ru:(LANG==='uz'?uz:en);}
+const REDRAW=[];
+function trackFill(el){const mn=+el.min,mx=+el.max;el.style.setProperty('--p',((+el.value-mn)/(mx-mn))*100+'%');}
 document.querySelectorAll('input[type=range]').forEach(r=>{trackFill(r);r.addEventListener('input',()=>trackFill(r));});
 $('navToggle').addEventListener('click',()=>$('navLinks').classList.toggle('open'));
 document.querySelectorAll('#navLinks a').forEach(a=>a.addEventListener('click',()=>$('navLinks').classList.remove('open')));
 const io=new IntersectionObserver((es)=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}}),{threshold:.1});
 document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
 
-/* ===== P1 — FEASIBLE REGION (street food) ===== */
 (function(){
-  const c1=$('lpc1'),c2=$('lpc2');
-  // fixed feasible corners (constraints: 3x1+4x2<=36, x1<=8, x2<=6)
-  const corners=[[0,0],[8,0],[8,3],[4,6],[0,6]];
+  let light=false; try{light=localStorage.getItem('ms-theme')==='light';}catch(e){}
+  function apply(){document.body.classList.toggle('light',light);$('themeBtn').textContent=light?'☾':'☀';try{localStorage.setItem('ms-theme',light?'light':'dark');}catch(e){}REDRAW.forEach(f=>f());}
+  $('themeBtn').addEventListener('click',()=>{light=!light;apply();});
+  apply();
+})();
+
+const I18N={ru:{
+"nav.home":"Главная","nav.p1":"01 Деревья решений","nav.p2":"02 Стипендии","nav.p3":"03 Star Wars","nav.p4":"04 B&B","nav.p5":"05 TSP","nav.ref":"Рефлексия",
+"hero.eyebrow":"Учебное портфолио · Весна 2026","hero.h1":"Наука управления,<br><span class=\"hl\">в деле</span>.","hero.lede":"Пять реальных проектов из моего курса исследования операций — решения в условиях неопределённости, оптимизация при ограниченном бюджете и даже разбор планеты из «Звёздных войн» как управленческого решения. К каждому прилагается интерактивный решатель.","hero.mStudent":"Студент","hero.mCourse":"Курс","hero.mCourseV":"Наука управления и исследование операций","hero.mSource":"Источник","hero.btn1":"Открыть проекты →","hero.btn2":"Моя рефлексия","hero.optimal":"оптимум",
+"c1.t":"Деревья решений","c1.d":"Выбор в условиях неопределённости через ожидаемую ценность — когда рискованная инвестиция оправдана?","c2.t":"Своя оптимизация","c2.d":"Моя задача распределения стипендий: максимум пользы без превышения бюджета.","c3.t":"4 мая: Star Wars","c3.d":"Почему повстанцы спрятались на Хоте? Решение о выборе места и управлении рисками.","c4.t":"Branch & Bound","c4.d":"Целочисленная оптимизация как дерево решений — обыграешь решатель в сборке пиццы?","c5.t":"Сети и TSP","c5.d":"Моя задача маршрутизации, решённая вручную и превращённая в интерактивный оптимизатор.",
+"tag.actCalc":"Практика · Калькулятор","tag.modelGame":"Модель · Игра","tag.caseTool":"Кейс · Инструмент","tag.actGame":"Практика · Игра","tag.actGame2":"Практика · Игра",
+"lbl.overview":"Обзор проекта","lbl.demoI":"Демонстрация · Интерактив","lbl.demoG":"Демонстрация · Игра","lbl.evid":"Доказательства · Из моего проекта","lbl.evidModel":"Доказательства · Моя таблица","lbl.evidAnalysis":"Доказательства · Мой анализ","lbl.evidTree":"Доказательства · Мои деревья решений","lbl.evidHand":"Доказательства · Решения вручную","lbl.learn":"Чему я научился?","lbl.know":"Знания","lbl.skill":"Навыки","lbl.refl":"Рефлексия",
+"btn.clear":"Очистить","btn.revealOpt":"Показать оптимум","btn.revealBB":"Показать ответ B&B","btn.reset":"Сбросить маршрут",
+"p1.eyebrow":"Анализ решений","p1.title":"Деревья решений","p1.src":"Источник · Практика и ресёрч","p1.ov1":"Этот проект — о решениях, когда <em>неизвестно, что случится.</em> Дерево решений раскладывает каждый выбор на ветви, присваивает вероятности неопределённым исходам и сворачивает их в одно число — <strong>ожидаемую ценность (EV)</strong> — чтобы сравнивать варианты на равных.","p1.ov2":"Это важно, потому что большинство реальных бизнес-решений (запуск продукта, выход на рынок, расширение) — это ставки, а не уверенность. Демо ниже — классический случай: компания взвешивает запуск продукта за $1 млн. Двигайте вероятность и смотрите, как меняется рекомендация.","p1.dTitle":"Дерево решений с ожидаемой ценностью","p1.dH":"Инвестировать ли компании? Задайте шансы и ставки","p1.cP":"Вероятность успеха","p1.cW":"Прибыль при успехе","p1.cL":"Убыток при провале","p1.sEV":"Ожидаемая ценность","p1.sDec":"Решение","p1.lgChance":"узел случая","p1.lgChosen":"выбранная ветвь","p1.note":"EV = P(успех) × прибыль − P(провал) × убыток. При значениях по умолчанию: 0,6×2,0 − 0,4×0,5 = $1,0 млн, поэтому инвестировать лучше, чем $0 при отказе.","p1.caseSrc":"Пример · Запуск продукта за $1 млн","p1.caseH":"Расчёт ожидаемой ценности","p1.caseP":"Компания взвешивает запуск за $1 млн: 60% шанс прибыли $2 млн, 40% шанс убытка $500 тыс. <code>EV = (0,6 × 2 000 000) + (0,4 × −500 000) = 1 200 000 − 200 000 = $1 000 000.</code> Поскольку EV положительна, инвестиция оправдана. В классе мы учились раскладывать выбор на ветви, присваивать вероятности, считать ожидаемую денежную ценность (EMV) и сравнивать альтернативы.","p1.tCap":"Ограничения деревьев решений в инвестициях","p1.tH1":"Ограничение","p1.tH2":"Почему мешает","p1.r1a":"Неточные оценки вероятностей","p1.r1b":"Исходы зависят от рынка, который трудно предсказать","p1.r2a":"Игнорирует внешние шоки","p1.r2b":"Кризисы, конкуренция или регулирование могут быть не учтены","p1.r3a":"Чрезмерная опора на EV","p1.r3b":"EV предполагает нейтральность к риску, но многие его избегают","p1.r4a":"Сложные проекты запутываются","p1.r4b":"Большие многоэтапные решения дают слишком сложные деревья","p1.k1":"Ожидаемая ценность и ожидаемая денежная ценность (EMV)","p1.k2":"Узлы случая против узлов решения","p1.k3":"EV предполагает нейтральность к риску","p1.s1":"Раскладывать выбор на ветви","p1.s2":"Сворачивать вероятности в одно число","p1.s3":"Сравнивать инвестиционные альтернативы","p1.r":"Мой открытый вопрос: можно ли доверять только EV? Ставка со средним $1 млн всё равно может разорить при плохом исходе. Поэтому дисперсия и отношение к риску важны не меньше среднего.",
+"p2.eyebrow":"Своя оптимизация · Рюкзак 0-1","p2.title":"Распределение стипендий","p2.src":"Источник · Моя модель","p2.ov1":"Здесь я написал <em>свою</em> задачу оптимизации с нуля. У университета фиксированный бюджет стипендий и шесть кандидатов, у каждого — стоимость и «оценка пользы». Цель: <strong>выбрать набор студентов, который максимизирует суммарную пользу, не превышая бюджет.</strong>","p2.ov2":"Это бинарный (0-1) рюкзак — каждый студент либо финансируется (1), либо нет (0). Построение научило меня полному рецепту модели: множество, параметры, переменные решения, целевая функция и бюджетное ограничение.","p2.dTitle":"Обыграй оптимизатор — профинансируй студентов","p2.dH":"Выберите студентов, максимизируя пользу, не выходя за €20 000","p2.sSpend":"Ваш расход","p2.sImpact":"Ваша польза","p2.sOpt":"Оптимальная польза","p2.sLeft":"Остаток бюджета","p2.note":"Оптимум финансирует всех, кроме студента B — суммарная польза 32.7 ровно при €20 000. Это и есть ответ моей модели.","p2.t1Cap":"Данные стипендий и оптимальное решение","p2.t1H1":"Студент","p2.t1H2":"Стипендия (€)","p2.t1H3":"Польза","p2.t1H4":"Финанс.?","p2.totals":"Итого","p2.funded":"5 профинанс.","p2.t2Cap":"Формулировка модели","p2.t2H1":"Компонент","p2.t2H2":"Определение","p2.f1":"Множество","p2.f2":"Параметры","p2.f3":"Переменная решения","p2.f4":"Цель","p2.f5":"Ограничение","p2.note2":"Воссоздано из моей таблицы. Парадокс: у B наибольшая отдельная польза (9.2), но высокая цена вытесняет двух более выгодных студентов.","p2.k1":"Полный рецепт: множество / параметры / переменные / цель / ограничение","p2.k2":"Структура рюкзака 0-1","p2.k3":"Самый «полезный» элемент выбирается не всегда","p2.s1":"Писать модель с чистого листа","p2.s2":"Кодировать бюджет как ограничение","p2.s3":"Проверять по таблице","p2.r":"Сюрпризом стал B. У него лучшая индивидуальная польза, но финансировать его — ошибка: его цена крадёт бюджет у C и других. Оптимизация — про весь набор, а не про один лучший элемент.",
+"p3.eyebrow":"4 мая · Прикладной кейс","p3.title":"Наука управления в Star Wars","p3.src":"Источник · Групповой кейс","p3.ov1":"Для проекта «4 мая» моей сценой стало прибытие и патруль повстанцев на ледяной планете Хот. Поразило не действие, а <em>вопрос: зачем они вообще там.</em> В галактике полно комфортных миров, а они выбрали одну из самых суровых планет.","p3.ov2":"Это <strong>управленческое решение</strong>: повстанцы выбрали <em>безопасность вместо комфорта.</em> Через призму науки управления это смесь выбора локации, распределения ресурсов и управления рисками — изоляция Хота снижает риск обнаружения, но заставляет содержать скрытую базу, работающую непрерывно.","p3.dTitle":"Матрица выбора базы","p3.dH":"Задайте веса — увидите, какую планету выбрать","p3.dNote":"Сдвигайте веса к тому, что цените. Суровое убежище (Хот) против комфортного мира:","p3.w0":"Скрытность / низкое обнаружение","p3.w1":"Выживаемость / комфорт","p3.w2":"Естественная защита","p3.w3":"Удобство операций","p3.note":"Многокритериальная матрица оценивает каждый вариант как взвешенное среднее. Веса по умолчанию в пользу безопасности — и Хот побеждает, как и выбрали повстанцы. Поднимите комфорт/удобство — и умеренный мир вырвется вперёд.","p3.t1Cap":"Почему Хот? — компромисс повстанцев","p3.t1H1":"Плюс Хота","p3.t1H2":"Новый риск","p3.r1a":"Мало населения → меньше обнаружения","p3.r1b":"Патрульные могут пропасть (Люк застрял)","p3.r2a":"Удалённые маршруты → меньше врага","p3.r2b":"Спасательные миссии усложняются","p3.r3a":"Суровые условия отпугивают вторжение","p3.r3b":"Погода прерывает операции","p3.r4a":"Среда — естественная защита","p3.r4b":"Спрос на энергию резко растёт","p3.t2Cap":"Скрытая система управления базой","p3.t2H1":"Ресурс для управления","p3.t2H2":"Угол науки управления","p3.m1a":"Отопление и энергия","p3.m1b":"Распределение ресурсов при дефиците","p3.m2a":"Еда и медикаменты","p3.m2b":"Запасы для выживания","p3.m3a":"Патруль и наблюдение","p3.m3b":"Управление рисками и раннее предупреждение","p3.m4a":"Связь и спасение","p3.m4b":"Планирование на случай ЧП","p3.note2":"Из моей части «Люк-исследователь» группового проекта. (Кадры из фильма не воспроизводятся — анализ мой собственный.)","p3.k1":"Многокритериальные решения / выбор локации","p3.k2":"Безопасность против комфорта как реальный компромисс","p3.k3":"Каждый выбор порождает новые риски","p3.s1":"Строить взвешенную матрицу решений","p3.s2":"Замечать задачи управления в неожиданных местах","p3.s3":"Представлять историю как систему управления","p3.r":"Любимая ирония: выбрав самую жалкую планету ради скрытности, повстанцы всё равно почти сразу обнаружены Империей. Оптимизация одной цели не защищает от переменной, которую вы не учли.",
+"p4.eyebrow":"Целочисленное программирование","p4.title":"Branch & Bound","p4.src":"Источник · Практика и модели","p4.ov1":"Когда решения должны быть целыми (брать топпинг или нет — без половинок), мы используем <strong>Branch & Bound.</strong> Метод ослабляет задачу, разрешая дроби, решает эту лёгкую версию для верхней оценки, затем <em>ветвится</em> по дробной переменной на «да» и «нет», отсекая ветви, которые не побьют лучший найденный ответ.","p4.ov2":"Я сделал это дважды: как классный <em>оптимизатор пиццы</em> (рюкзак 0-1) и как дерево решений, где хорошие выборы ведут к успеху, а плохие — к провалу. Демо позволяет посоревноваться с решателем.","p4.dTitle":"Обыграй Branch & Bound — оптимизатор пиццы","p4.dH":"Выберите топпинги, максимизируя удовольствие, не выходя за €7","p4.sCost":"Ваша стоимость","p4.sSat":"Ваше удовольствие","p4.sRelax":"Релаксация (оценка)","p4.sOpt":"Оптимум B&B","p4.note":"Релаксация разрешает дробные топпинги (верхняя оценка, недостижимая на практике); B&B сокращает разрыв до лучшей целой пиццы. Факт: мой ручной выбор в классе дал 25.6 — оптимум 26.0.","p4.treeTitle":"Дерево решений пиццы — хороший путь против плохого","p4.convSrc":"Вторая модель · Разведотряд к конвою","p4.convH":"Сценарий с ветвлением и двумя концовками","p4.convP":"Поселение находит брошенный конвой. Решение уровня 1 — отправить малый разведотряд. Ветвь один: разведчики тайно следуют за лидером соперников через туннели незамеченными, находят базу врага и возвращаются с безопасными маршрутами — <b>успешный путь.</b> Ветвь два: охрана соперников их замечает, разведчиков гонят через рушащееся метро, и соперники усиливают конвой — <b>провал.</b> Один корень — два очень разных ограниченных исхода.","p4.note2":"Я также реализовал ту же задачу пиццы с непрерывными (дробными) переменными вместо бинарных [0,1], чтобы увидеть поведение релаксации.","p4.k1":"Релаксация даёт верхнюю оценку","p4.k2":"Ветвление по дробной переменной","p4.k3":"Отсечение убирает безнадёжные ветви","p4.s1":"Решать задачи рюкзака 0-1","p4.s2":"Рисовать дерево решений/поиска","p4.s3":"Читать разрыв оптимальности","p4.r":"Открытие: мой тщательный ручной выбор пиццы (25.6) проиграл решателю (26.0). Интуиция хороша, но тихо оставляет ценность на столе — весь смысл B&B в доказательстве, что найден лучший вариант.",
+"p5.eyebrow":"Классная работа · Сети","p5.title":"Сети и задача коммивояжёра","p5.src":"Источник · Решено вручную","p5.ov1":"Это задача маршрутизации доставки, которую я решил с помощью лишь бумаги и карандаша. Водитель выезжает со склада, должен посетить четыре города ровно по разу и вернуться — <strong>минимизируя общее расстояние.</strong> Это классическая задача коммивояжёра, где города — <em>узлы</em>, а дороги — взвешенные <em>рёбра.</em>","p5.ov2":"При 5 узлах есть <code>(5−1)! = 24</code> возможных маршрута. Я нашёл минимум <strong>25</strong>, и четыре маршрута дают такую же стоимость. Демо позволяет найти этот маршрут самому, затем закрыть дорогу — и оптимум подскочит до 30.","p5.dTitle":"Оптимизатор маршрута — наберёшь 25?","p5.dH":"Кликайте города, строя маршрут со склада и обратно","p5.lgRoute":"ваш маршрут","p5.lgRoad":"доступная дорога","p5.yourRoute":"Ваш маршрут:","p5.sDist":"Ваше расстояние","p5.sOpt":"Оптимум","p5.note":"Построено прямо из моей таблицы расстояний. Перебор проверяет все 24 маршрута мгновенно — но это <code>(n−1)!</code>, что взрывается на больших картах (почему TSP и сложна).","p5.t1Cap":"Сеть доставки — таблица расстояний","p5.t1H1":"Откуда \\ Куда","p5.t2Cap":"Что я нашёл вручную","p5.t2H1":"Вопрос","p5.t2H2":"Ответ","p5.q1":"Минимум (все дороги открыты)","p5.q2":"Минимум (дорога C–D закрыта)","p5.q3":"Маршрутов с минимумом","p5.a3":"4 (2 цикла в обе стороны)","p5.q4":"Как найти их все","p5.a4":"Дерево решений — Branch & Bound","p5.note2":"Из задачи TSP — сначала решено умом, бумагой и карандашом. (Расширение масштабировало это до сети из 7 узлов с E и F.)","p5.k1":"Узлы и рёбра; гамильтоновы циклы","p5.k2":"(n−1)! маршрутов растёт факториально","p5.k3":"У оптимизации часто несколько оптимумов","p5.s1":"Строить сеть из таблицы расстояний","p5.s2":"Перебор против умного поиска (B&B)","p5.s3":"Перерешивать при удалении дороги","p5.r":"Решение вручную сделало взрыв реальным — даже 24 маршрута утомительны. Понимание, что реальные автопарки сталкиваются с миллиардами маршрутов, и убедило меня, зачем нужно ИО.",
+"ref.eyebrow":"Заключение","ref.title":"Итоговая рефлексия","ref.q1":"Самое интересное","ref.h1":"4 мая: Star Wars","ref.p1":"Разбор Хота как управленческого решения был самым увлекательным за семестр. Он доказал, что задачи распределения ресурсов, рисков и выбора локации скрыты повсюду — даже в фильме про космических волшебников.","ref.q2":"Самое сложное","ref.h2":"Branch & Bound","ref.p2":"Держать всё дерево поиска в голове — релаксация, ветвление, оценка, отсечение — было труднее всего. Нарисовать его как дерево решений с концовками успех/провал помогло понять.","ref.q3":"Самое ценное","ref.h3":"Оптимизация стипендий","ref.p3":"Написать свою модель от начала до конца — множество, параметры, переменные, цель, ограничение — навык, который пригодится больше всего. Если умеешь формулировать задачу, решатель сделает остальное.","ref.q4":"Как изменилось понимание","ref.h4":"От математики к решениям","ref.p4":"Я думал, что это урок математики. А понял, что это способ принимать реальные решения при ограничениях и неопределённости — когда инвестировать, кого финансировать, где спрятаться, какой дорогой ехать.","ref.q5":"Развитые навыки","ref.h5":"Моделирование и анализ решений","ref.p5":"Ожидаемая ценность, формулировка рюкзака, многокритериальные матрицы, маршрутизация в сетях — и превращение каждого в интерактивный решатель, которым реально можно пользоваться.",
+"foot.1":"Наука управления и исследование операций · Учебное портфолио · 2026","foot.2":"Статический сайт · HTML · CSS · JavaScript · размещён на GitHub Pages"
+},
+uz:{
+"nav.home":"Bosh sahifa","nav.p1":"01 Qaror daraxti","nav.p2":"02 Stipendiya","nav.p3":"03 Star Wars","nav.p4":"04 B&B","nav.p5":"05 TSP","nav.ref":"Xulosa",
+"hero.eyebrow":"O'quv portfolio · Bahor 2026","hero.h1":"Boshqaruv fani,<br><span class=\"hl\">amalda</span>.","hero.lede":"Operatsiyalarni tadqiq qilish kursimdan beshta haqiqiy loyiha — noaniqlikda qaror qabul qilish, byudjet doirasida optimallashtirish va hatto «Yulduzli urushlar» sayyorasini boshqaruv qarori sifatida tahlil qilish. Har biri interaktiv yechuvchi bilan keladi.","hero.mStudent":"Talaba","hero.mCourse":"Kurs","hero.mCourseV":"Boshqaruv fani va operatsiyalar tadqiqi","hero.mSource":"Manba","hero.btn1":"Loyihalarni ochish →","hero.btn2":"Mening xulosam","hero.optimal":"optimal",
+"c1.t":"Qaror daraxtlari","c1.d":"Kutilayotgan qiymat orqali noaniqlikda tanlov — riskli investitsiya qachon arziydi?","c2.t":"Maxsus optimallashtirish","c2.d":"O'zimning stipendiya taqsimlash masalam: byudjetdan oshmasdan ta'sirni maksimallashtirish.","c3.t":"4-may: Star Wars","c3.d":"Nega isyonchilar Hothda yashirindi? Joy tanlash va xavfni boshqarish qarori.","c4.t":"Branch & Bound","c4.d":"Butun sonli optimallashtirish — pitsa yig'ishda yechuvchini yengasizmi?","c5.t":"Tarmoqlar va TSP","c5.d":"Qo'lda yechgan yetkazib berish marshruti masalam — interaktiv optimizatorga aylantirildi.",
+"tag.actCalc":"Mashq · Kalkulyator","tag.modelGame":"Model · O'yin","tag.caseTool":"Keys · Vosita","tag.actGame":"Mashq · O'yin","tag.actGame2":"Mashq · O'yin",
+"lbl.overview":"Loyiha sharhi","lbl.demoI":"Namoyish · Interaktiv","lbl.demoG":"Namoyish · O'yin","lbl.evid":"Dalillar · Loyihamdan","lbl.evidModel":"Dalillar · Jadval modelim","lbl.evidAnalysis":"Dalillar · Tahlilim","lbl.evidTree":"Dalillar · Qaror daraxtlarim","lbl.evidHand":"Dalillar · Qo'lda yechilgan","lbl.learn":"Men nimani o'rgandim?","lbl.know":"Bilim","lbl.skill":"Ko'nikmalar","lbl.refl":"Mulohaza",
+"btn.clear":"Tozalash","btn.revealOpt":"Optimalni ko'rsatish","btn.revealBB":"B&B javobini ko'rsatish","btn.reset":"Marshrutni tiklash",
+"p1.eyebrow":"Qaror tahlili","p1.title":"Qaror daraxtlari","p1.src":"Manba · Mashq va tadqiqot","p1.ov1":"Bu loyiha <em>nima bo'lishini bilmagan</em> holda qaror qabul qilish haqida. Qaror daraxti har bir tanlovni shoxlarga ajratadi, noaniq natijalarga ehtimolliklar biriktiradi va ularni bitta songa — <strong>kutilayotgan qiymatga (EV)</strong> — jamlaydi, shunda variantlarni teng solishtirish mumkin.","p1.ov2":"Bu muhim, chunki ko'p real biznes qarorlari (mahsulot chiqarish, bozorga kirish, kengayish) — bu garov, aniqlik emas. Quyidagi demo — klassik holat: kompaniya $1 mln mahsulot chiqarishni o'ylaydi. Ehtimollikni suring va tavsiya qanday o'zgarishini ko'ring.","p1.dTitle":"Kutilayotgan qiymat qaror daraxti","p1.dH":"Kompaniya investitsiya qilsinmi? Imkoniyat va tikuvni belgilang","p1.cP":"Muvaffaqiyat ehtimoli","p1.cW":"Muvaffaqiyatdagi foyda","p1.cL":"Mag'lubiyatdagi zarar","p1.sEV":"Kutilayotgan qiymat","p1.sDec":"Qaror","p1.lgChance":"tasodif tuguni","p1.lgChosen":"tanlangan shox","p1.note":"EV = P(muvaffaqiyat) × foyda − P(mag'lubiyat) × zarar. Standart qiymatlarda: 0,6×2,0 − 0,4×0,5 = $1,0 mln, demak investitsiya $0 dan yaxshiroq.","p1.caseSrc":"Misol · $1 mln mahsulot chiqarish","p1.caseH":"Kutilayotgan qiymat hisobi","p1.caseP":"Kompaniya $1 mln chiqarishni o'ylaydi: 60% $2 mln foyda, 40% $500k zarar. <code>EV = (0,6 × 2 000 000) + (0,4 × −500 000) = 1 200 000 − 200 000 = $1 000 000.</code> EV musbat bo'lgani uchun investitsiya arziydi. Sinfda tanlovni shoxlarga ajratish, ehtimolliklar berish, kutilayotgan pul qiymatini (EMV) hisoblash va variantlarni solishtirishni o'rgandik.","p1.tCap":"Investitsiyada qaror daraxtlarining cheklovlari","p1.tH1":"Cheklov","p1.tH2":"Nega xalaqit beradi","p1.r1a":"Noaniq ehtimollik baholari","p1.r1b":"Natijalar bashorat qilish qiyin bozorga bog'liq","p1.r2a":"Tashqi zarbalarni e'tiborsiz qoldiradi","p1.r2b":"Inqiroz, raqobat yoki tartibga solish modelda bo'lmasligi mumkin","p1.r3a":"EVga haddan tashqari tayanish","p1.r3b":"EV xavfga betaraflikni taxmin qiladi, lekin ko'plar xavfdan qochadi","p1.r4a":"Murakkab loyihalar chalkashadi","p1.r4b":"Katta ko'p bosqichli qarorlar haddan tashqari murakkab daraxt yaratadi","p1.k1":"Kutilayotgan qiymat va kutilayotgan pul qiymati (EMV)","p1.k2":"Tasodif tugunlari va qaror tugunlari","p1.k3":"EV xavfga betaraflikni taxmin qiladi","p1.s1":"Tanlovni shoxlarga ajratish","p1.s2":"Ehtimolliklarni bitta songa jamlash","p1.s3":"Investitsiya variantlarini solishtirish","p1.r":"Ochiq savolim: biznes faqat EVga ishonishi kerakmi? O'rtacha $1 mln beradigan tanga tashlash yomon natijada baribir sindirishi mumkin. Shuning uchun dispersiya va xavfga munosabat o'rtacha qadar muhim.",
+"p2.eyebrow":"Maxsus optimallashtirish · 0-1 ryukzak","p2.title":"Stipendiya taqsimoti","p2.src":"Manba · O'z modelim","p2.ov1":"Bu yerda <em>o'zimning</em> optimallashtirish masalamni noldan yozdim. Universitetda belgilangan stipendiya byudjeti va olti nomzod bor, har birida narx va «ta'sir bahosi» mavjud. Maqsad: <strong>byudjetdan oshmasdan umumiy ta'sirni maksimallashtiradigan talabalar to'plamini tanlash.</strong>","p2.ov2":"Bu binar (0-1) ryukzak — har bir talaba yo moliyalashtiriladi (1), yo yo'q (0). Uni qurish menga to'liq model retseptini o'rgatdi: to'plam, parametrlar, qaror o'zgaruvchilari, maqsad funksiyasi va byudjet cheklovi.","p2.dTitle":"Optimizatorni yeng — talabalarni moliyalang","p2.dH":"Ta'sirni maksimallashtirib, €20 000 dan oshmang","p2.sSpend":"Sizning sarfingiz","p2.sImpact":"Sizning ta'siringiz","p2.sOpt":"Optimal ta'sir","p2.sLeft":"Qolgan byudjet","p2.note":"Optimal taqsimot B talabadan tashqari hammani moliyalaydi — umumiy ta'sir 32.7, aniq €20 000. Bu modelim chiqargan javob.","p2.t1Cap":"Stipendiya ma'lumotlari va optimal qaror","p2.t1H1":"Talaba","p2.t1H2":"Stipendiya (€)","p2.t1H3":"Ta'sir","p2.t1H4":"Moliyalang.?","p2.totals":"Jami","p2.funded":"5 ta moliyalandi","p2.t2Cap":"Model formulasi","p2.t2H1":"Komponent","p2.t2H2":"Ta'rif","p2.f1":"To'plam","p2.f2":"Parametrlar","p2.f3":"Qaror o'zgaruvchisi","p2.f4":"Maqsad","p2.f5":"Cheklov","p2.note2":"Jadvalimdan qayta tuzilgan. Hiyla: B eng yuqori yakka ta'sirga (9.2) ega, lekin uning baland narxi ikkita foydaliroq talabani siqib chiqaradi.","p2.k1":"To'liq retsept: to'plam / parametr / o'zgaruvchi / maqsad / cheklov","p2.k2":"0-1 ryukzak tuzilishi","p2.k3":"Eng «foydali» element doim tanlanmaydi","p2.s1":"Modelni bo'sh varaqdan yozish","p2.s2":"Byudjetni cheklov sifatida kodlash","p2.s3":"Jadval bilan tekshirish","p2.r":"Kutilmagani — B edi. Uning yakka ta'siri eng yaxshi, lekin uni moliyalash xato: narxi C va boshqalardan byudjet o'g'irlaydi. Optimallashtirish bitta eng yaxshi element emas, butun to'plam haqida.",
+"p3.eyebrow":"4-may · Amaliy keys","p3.title":"Star Warsda boshqaruv fani","p3.src":"Manba · Guruh keysi","p3.ov1":"«4-may» loyihasida mening sahnam — isyonchilarning muzli Hoth sayyorasiga kelishi va patruli. Meni harakat emas, <em>nega ular umuman u yerda ekani</em> hayratga soldi. Galaktika qulay sayyoralarga to'la, ammo ular eng qattiq sayyoralardan birini tanladi.","p3.ov2":"Bu <strong>boshqaruv qarori</strong>: isyonchilar <em>qulaylik o'rniga xavfsizlikni</em> tanladi. Boshqaruv fani nuqtai nazaridan bu joy tanlash, resurs taqsimoti va xavfni boshqarish aralashmasi — Hothning yakkalanishi aniqlanish xavfini kamaytiradi, lekin uzluksiz ishlaydigan yashirin bazani saqlashga majbur qiladi.","p3.dTitle":"Baza joyini tanlash matritsasi","p3.dH":"Muhimini tortib ko'ring — qaysi sayyorani tanlash kerakligini ko'ring","p3.dNote":"Og'irliklarni qadrlagan tomoningizga suring. Qattiq boshpana (Hoth) va qulay dunyo:","p3.w0":"Maxfiylik / kam aniqlanish","p3.w1":"Omon qolish / qulaylik","p3.w2":"Tabiiy himoya","p3.w3":"Operatsiya qulayligi","p3.note":"Ko'p mezonli matritsa har bir variantni o'rtacha og'irlik sifatida baholaydi. Standart og'irliklar xavfsizlik foydasiga — va Hoth yutadi, xuddi isyonchilar tanlagani kabi. Qulaylikni oshiring — mo'tadil dunyo ustun keladi.","p3.t1Cap":"Nega Hoth? — isyonchilar qilgan murosa","p3.t1H1":"Hoth afzalligi","p3.t1H2":"Yangi xavf","p3.r1a":"Kam aholi → kam aniqlanish","p3.r1b":"Patrulchilar yo'qolishi mumkin (Luke qolib ketdi)","p3.r2a":"Uzoq yo'llar → kam dushman","p3.r2b":"Qutqaruv missiyalari qiyinlashadi","p3.r3a":"Qattiq sharoit bosqinni to'xtatadi","p3.r3b":"Ob-havo operatsiyalarni uzadi","p3.r4a":"Muhit tabiiy himoya bo'ladi","p3.r4b":"Energiyaga talab keskin oshadi","p3.t2Cap":"Baza yuritishi shart bo'lgan yashirin tizim","p3.t2H1":"Boshqariladigan resurs","p3.t2H2":"Boshqaruv fani nuqtai nazari","p3.m1a":"Isitish va energiya","p3.m1b":"Tanqislikda resurs taqsimoti","p3.m2a":"Oziq-ovqat va tibbiyot","p3.m2b":"Omon qolish uchun zaxira","p3.m3a":"Patrul va kuzatuv","p3.m3b":"Xavfni boshqarish va erta ogohlantirish","p3.m4a":"Aloqa va qutqaruv","p3.m4b":"Favqulodda rejalashtirish","p3.note2":"Guruh loyihasining «Luke kashshof» qismimdan. (Film kadrlari ko'rsatilmagan — tahlil o'zimniki.)","p3.k1":"Ko'p mezonli / joy tanlash qarorlari","p3.k2":"Xavfsizlik va qulaylik — real muroso","p3.k3":"Har bir tanlov yangi xavf tug'diradi","p3.s1":"Og'irlikli qaror matritsasini qurish","p3.s2":"Kutilmagan joylarda boshqaruv masalalarini ko'rish","p3.s3":"Hikoyani boshqaruv tizimi sifatida tasvirlash","p3.r":"Yoqqan kinoya: maxfiylik uchun eng achinarli sayyorani tanlagach ham, Imperiya ularni deyarli darhol topadi. Bitta maqsadni optimallashtirish modellashtirmagan o'zgaruvchidan himoya qilmaydi.",
+"p4.eyebrow":"Butun sonli dasturlash","p4.title":"Branch & Bound","p4.src":"Manba · Mashq va modellar","p4.ov1":"Qarorlar butun bo'lishi kerak bo'lganda (topping olish yoki yo'q — yarmi yo'q), biz <strong>Branch & Bound</strong> dan foydalanamiz. U masalani kasrlarga ruxsat berib bo'shashtiradi, yuqori chegara uchun bu yengil versiyani yechadi, so'ng kasr o'zgaruvchi bo'yicha «ha» va «yo'q» ga <em>shoxlanadi</em>, eng yaxshi javobni urolmaydigan shoxlarni kesib tashlaydi.","p4.ov2":"Buni ikki marta qildim: sinfdagi <em>pitsa optimizatori</em> (0-1 ryukzak) va yaxshi tanlovlar muvaffaqiyatga, yomonlari mag'lubiyatga olib boruvchi qaror daraxti sifatida. Demo yechuvchi bilan poyga qilishga imkon beradi.","p4.dTitle":"Branch & Boundni yeng — pitsa optimizatori","p4.dH":"Mamnunlikni maksimallashtirib, €7 dan oshmang","p4.sCost":"Sizning narxingiz","p4.sSat":"Sizning mamnunligingiz","p4.sRelax":"Relaksatsiya (chegara)","p4.sOpt":"B&B optimum","p4.note":"Relaksatsiya kasr toppinglarga ruxsat beradi (erishib bo'lmaydigan yuqori chegara); B&B farqni eng yaxshi butun pitsagacha qisqartiradi. Qiziq: sinfdagi qo'lda tanlovim 25.6 berdi — optimum 26.0.","p4.treeTitle":"Pitsa qaror daraxti — yaxshi yo'l va yomon yo'l","p4.convSrc":"Ikkinchi model · Konvoy razvedka guruhi","p4.convH":"Ikki yakunli shoxlanuvchi ssenariy","p4.convP":"Aholi punkti tashlab ketilgan konvoyni topadi. 1-darajali qaror — kichik razvedka guruhini yuborish. Birinchi shox: razvedchilar raqib rahbarini tunnellar orqali sezdirmay kuzatadi, dushman bazasini topadi va xavfsiz yo'llar bilan qaytadi — <b>muvaffaqiyatli yo'l.</b> Ikkinchi shox: raqib qo'riqchilari ularni sezadi, razvedchilarni qulayotgan metro orqali quvadi, raqiblar konvoyni kuchaytiradi — <b>mag'lubiyat.</b> Bitta ildiz — ikki juda farqli cheklangan natija.","p4.note2":"Shuningdek, relaksatsiya qanday tutishini ko'rish uchun xuddi shu pitsa masalasini binar [0,1] o'rniga uzluksiz (kasr) o'zgaruvchilar bilan amalga oshirdim.","p4.k1":"Relaksatsiya yuqori chegara beradi","p4.k2":"Kasr o'zgaruvchi bo'yicha shoxlanish","p4.k3":"Kesish umidsiz shoxlarni olib tashlaydi","p4.s1":"0-1 ryukzak masalalarini yechish","p4.s2":"Qaror/qidiruv daraxtini chizish","p4.s3":"Optimallik farqini o'qish","p4.r":"Ochilish: mening puxta qo'lda pitsa tanlovim (25.6) yechuvchiga (26.0) yutqazdi. Sezgi yaxshi, lekin jimgina qiymatni qoldiradi — B&B ning butun maqsadi eng yaxshisini topganingni isbotlash.",
+"p5.eyebrow":"Sinf mashg'uloti · Tarmoqlar","p5.title":"Tarmoqlar va sayohatchi sotuvchi","p5.src":"Manba · Qo'lda yechilgan","p5.ov1":"Bu faqat qog'oz va qalam bilan yechgan yetkazib berish marshruti masalam. Haydovchi ombordan chiqadi, to'rt shaharga aynan bir martadan boradi va qaytadi — <strong>umumiy masofani minimallashtirib.</strong> Bu klassik sayohatchi sotuvchi masalasi, bunda shaharlar — <em>tugunlar</em>, yo'llar — og'irlikli <em>qirralar.</em>","p5.ov2":"5 tugunda <code>(5−1)! = 24</code> mumkin bo'lgan marshrut bor. Men minimumni <strong>25</strong> deb topdim, to'rtta marshrut shu narxda teng. Demo bu marshrutni o'zingiz topishga, so'ng yo'lni yopib optimum 30 ga sakraganini ko'rishga imkon beradi.","p5.dTitle":"Marshrut optimizatori — 25 ga yetasizmi?","p5.dH":"Ombordan boshlab va qaytib marshrut qurish uchun shaharlarni bosing","p5.lgRoute":"sizning marshrutingiz","p5.lgRoad":"mavjud yo'l","p5.yourRoute":"Sizning marshrutingiz:","p5.sDist":"Sizning masofangiz","p5.sOpt":"Optimum","p5.note":"To'g'ridan-to'g'ri masofa jadvalimdan qurilgan. To'liq tekshiruv barcha 24 marshrutni darhol ko'radi — lekin bu <code>(n−1)!</code>, katta xaritalarda portlaydi (TSP qiyin bo'lishining sababi).","p5.t1Cap":"Yetkazish tarmog'i — masofa jadvali","p5.t1H1":"Qayerdan \\ Qayerga","p5.t2Cap":"Qo'lda topganlarim","p5.t2H1":"Savol","p5.t2H2":"Javob","p5.q1":"Minimum (barcha yo'llar ochiq)","p5.q2":"Minimum (C–D yo'li yopiq)","p5.q3":"Minimumdagi marshrutlar","p5.a3":"4 (2 sikl, ikki yo'nalishda)","p5.q4":"Hammasini qanday topish","p5.a4":"Qaror daraxti — Branch & Bound","p5.note2":"TSP mashg'ulotidan — avval aql, qog'oz va qalam bilan yechilgan. (Kengaytma buni E va F bilan 7 tugunli tarmoqqa kattalashtirdi.)","p5.k1":"Tugunlar va qirralar; Gamilton sikllari","p5.k2":"(n−1)! marshrut faktorial o'sadi","p5.k3":"Optimallashtirishda ko'pincha bir nechta optimum bor","p5.s1":"Masofa jadvalidan tarmoq qurish","p5.s2":"To'liq tekshiruv va aqlli qidiruv (B&B)","p5.s3":"Yo'l olib tashlanganda qayta yechish","p5.r":"Avval qo'lda yechish portlashni real qildi — hatto 24 marshrut ham charchatadi. Real yetkazib berish parklari milliardlab marshrutlarga duch kelishini anglash OT nega kerakligiga ishontirdi.",
+"ref.eyebrow":"Yakun","ref.title":"Yakuniy mulohaza","ref.q1":"Eng qiziqarli","ref.h1":"4-may: Star Wars","ref.p1":"Hothni boshqaruv qarori sifatida tahlil qilish butun semestrdagi eng qiziqarli ish bo'ldi. U resurs taqsimoti, xavf va joy tanlash masalalari hamma joyda — hatto kosmik sehrgarlar haqidagi filmda ham — yashiringanini isbotladi.","ref.q2":"Eng qiyin","ref.h2":"Branch & Bound","ref.p2":"Butun qidiruv daraxtini boshda saqlash — bo'shashtirish, shoxlanish, chegaralash, kesish — eng qiyin qadam edi. Uni muvaffaqiyat/mag'lubiyat yakunli qaror daraxti sifatida chizish tushunishga yordam berdi.","ref.q3":"Eng qimmatli","ref.h3":"Stipendiya optimallashtirish","ref.p3":"O'z modelimni boshidan oxirigacha yozish — to'plam, parametrlar, o'zgaruvchilar, maqsad, cheklov — eng ko'p ishlatadigan ko'nikma. Masalani formulalashtira olsang, qolganini yechuvchi qiladi.","ref.q4":"Tushunchamning o'zgarishi","ref.h4":"Matematikadan qarorlarga","ref.p4":"Bu matematika darsi deb o'ylagandim. Oxirida buni cheklov va noaniqlikda real qaror qabul qilish usuli sifatida ko'rdim — qachon investitsiya qilish, kimni moliyalash, qayerda yashirinish, qaysi yo'ldan borish.","ref.q5":"Rivojlangan ko'nikmalar","ref.h5":"Modellashtirish va qaror tahlili","ref.p5":"Kutilayotgan qiymat, ryukzak formulasi, ko'p mezonli matritsalar, tarmoq marshruti — va har birini odamlar haqiqatan foydalana oladigan interaktiv yechuvchiga aylantirish.",
+"foot.1":"Boshqaruv fani va operatsiyalar tadqiqi · O'quv portfolio · 2026","foot.2":"Statik sayt · HTML · CSS · JavaScript · GitHub Pages'da joylashtirilgan"
+}};
+
+const ORIG=new Map();
+document.querySelectorAll('[data-i18n]').forEach(el=>ORIG.set(el,el.textContent));
+const ORIGH=new Map();
+document.querySelectorAll('[data-i18n-html]').forEach(el=>ORIGH.set(el,el.innerHTML));
+function applyLang(lang){
+  LANG=lang; document.documentElement.lang=lang;
+  document.querySelectorAll('[data-i18n]').forEach(el=>{
+    const k=el.getAttribute('data-i18n');
+    if(lang==='en'){el.textContent=ORIG.get(el);}
+    else if(I18N[lang]&&I18N[lang][k]!==undefined){el.textContent=I18N[lang][k];}
+  });
+  document.querySelectorAll('[data-i18n-html]').forEach(el=>{
+    const k=el.getAttribute('data-i18n-html');
+    if(lang==='en'){el.innerHTML=ORIGH.get(el);}
+    else if(I18N[lang]&&I18N[lang][k]!==undefined){el.innerHTML=I18N[lang][k];}
+  });
+  document.querySelectorAll('#langSeg button').forEach(b=>b.classList.toggle('on',b.dataset.lang===lang));
+  try{localStorage.setItem('ms-lang',lang);}catch(e){}
+  REDRAW.forEach(f=>f());
+}
+document.querySelectorAll('#langSeg button').forEach(b=>b.addEventListener('click',()=>applyLang(b.dataset.lang)));
+let startLang='en'; try{startLang=localStorage.getItem('ms-lang')||'en';}catch(e){}
+
+/* ===== P1 — DECISION TREE ===== */
+(function(){
+  const p=$('dtp'),w=$('dtw'),l=$('dtl');
   function draw(){
-    const a=+c1.value,b=+c2.value;
-    $('lpC1').textContent=a; $('lpC2').textContent=b;
-    let best=corners[0],bestZ=-1;
-    corners.forEach(p=>{const z=a*p[0]+b*p[1]; if(z>bestZ){bestZ=z;best=p;}});
-    $('lpMix').textContent=best[0]+' / '+best[1];
-    $('lpZ').textContent=(bestZ).toFixed(0)+'k';
-    // SVG
-    const W=340,H=300,pl=38,pb=34,pt=14,pr=14;
-    const xmax=10,ymax=8;
-    const X=x=>pl+x/xmax*(W-pl-pr), Y=y=>pt+(1-y/ymax)*(H-pt-pb);
-    const poly=corners.map(p=>`${X(p[0]).toFixed(1)},${Y(p[1]).toFixed(1)}`).join(' ');
-    // objective line through best with slope -a/b : x2 = (Z - a*x1)/b
-    let objLine='';
-    if(b>0){const x1A=0,x2A=(bestZ-a*x1A)/b, x1B=xmax,x2B=(bestZ-a*x1B)/b;
-      objLine=`<line x1="${X(x1A)}" y1="${Y(x2A)}" x2="${X(x1B)}" y2="${Y(x2B)}" stroke="${C.cyan}" stroke-width="1.8" stroke-dasharray="5 5"/>`;}
-    let dots='';
-    corners.forEach(p=>{const opt=(p[0]===best[0]&&p[1]===best[1]);
-      dots+=`<circle cx="${X(p[0])}" cy="${Y(p[1])}" r="${opt?7:4.5}" fill="${opt?C.lime:C.bg}" stroke="${C.lime}" stroke-width="2"/>`;});
-    $('lpChart').innerHTML=`
-      <g stroke="${C.line}" stroke-width="1">
-        <line x1="${pl}" y1="${pt}" x2="${pl}" y2="${H-pb}"/><line x1="${pl}" y1="${H-pb}" x2="${W-pr}" y2="${H-pb}"/>
-      </g>
-      <polygon points="${poly}" fill="rgba(168,232,58,.16)" stroke="${C.lime}" stroke-width="1.5"/>
-      ${objLine}${dots}
-      <text x="${X(best[0])+9}" y="${Y(best[1])-7}" font-family="IBM Plex Mono" font-size="11" fill="${C.lime}">(${best[0]},${best[1]})</text>
-      <text x="${W-pr}" y="${H-pb+18}" text-anchor="end" font-family="IBM Plex Mono" font-size="9" fill="${C.soft}">taco trucks x₁ →</text>
-      <text x="${pl-6}" y="${pt+6}" text-anchor="end" font-family="IBM Plex Mono" font-size="9" fill="${C.soft}">x₂</text>`;
+    const C=getC(); const P=+p.value/100, W=+w.value, L=+l.value;
+    $('dtP').textContent=+p.value; $('dtW').textContent=W.toFixed(1); $('dtL').textContent=L.toFixed(1);
+    const EV=P*W-(1-P)*L;
+    $('dtEV').textContent=(EV>=0?'+':'')+'$'+EV.toFixed(2)+'M';
+    const invest=EV>0;
+    $('dtDec').textContent=invest?tr('INVEST','ИНВЕСТ.','KIRITISH'):(EV===0?'50 / 50':tr("DON'T",'ОТКАЗ',"YO'Q"));
+    $('dtDec').style.color=invest?C.lime:(EV===0?C.amber:C.red);
+    const dn=[40,118],cn=[170,70],dEnd=[170,180],sEnd=[300,38],fEnd=[300,108];
+    const hi=invest?C.lime:C.line2, hiD=invest?C.line2:C.lime;
+    $('dtChart').innerHTML=`
+      <line x1="${dn[0]+11}" y1="${dn[1]}" x2="${cn[0]}" y2="${cn[1]}" stroke="${hi}" stroke-width="${invest?2.4:1.3}"/>
+      <line x1="${dn[0]+11}" y1="${dn[1]}" x2="${dEnd[0]}" y2="${dEnd[1]}" stroke="${hiD}" stroke-width="${invest?1.3:2.4}"/>
+      <line x1="${cn[0]}" y1="${cn[1]}" x2="${sEnd[0]}" y2="${sEnd[1]}" stroke="${C.lime}" stroke-width="1.6" opacity=".85"/>
+      <line x1="${cn[0]}" y1="${cn[1]}" x2="${fEnd[0]}" y2="${fEnd[1]}" stroke="${C.red}" stroke-width="1.6" opacity=".85"/>
+      <rect x="${dn[0]-9}" y="${dn[1]-9}" width="18" height="18" fill="${C.bg}" stroke="${C.cyan}" stroke-width="2"/>
+      <circle cx="${cn[0]}" cy="${cn[1]}" r="11" fill="${C.bg}" stroke="${C.cyan}" stroke-width="2"/>
+      <text x="${cn[0]}" y="${cn[1]+4}" text-anchor="middle" font-family="IBM Plex Mono" font-size="9" fill="${C.cyan}">EV</text>
+      <circle cx="${sEnd[0]}" cy="${sEnd[1]}" r="6" fill="${C.lime}"/>
+      <circle cx="${fEnd[0]}" cy="${fEnd[1]}" r="6" fill="${C.red}"/>
+      <circle cx="${dEnd[0]}" cy="${dEnd[1]}" r="6" fill="${C.line2}"/>
+      <text x="${sEnd[0]-8}" y="${sEnd[1]-9}" text-anchor="end" font-family="IBM Plex Mono" font-size="9" fill="${C.lime}">${(P*100).toFixed(0)}% \u2192 +${W.toFixed(1)}</text>
+      <text x="${fEnd[0]-8}" y="${fEnd[1]+16}" text-anchor="end" font-family="IBM Plex Mono" font-size="9" fill="${C.red}">${((1-P)*100).toFixed(0)}% \u2192 \u2212${L.toFixed(1)}</text>`;
     let v;
-    if(best[0]===4&&best[1]===6) v=`<b>Optimum at (4, 6) → ${bestZ.toFixed(0)},000 customers.</b> Burritos pull more per truck, so the budget fills up with them — exactly the textbook answer.`;
-    else if(best[1]===0) v=`<b>All taco trucks (${best[0]}, 0).</b> Tacos now pull enough per truck that burritos aren't worth their higher cost.`;
-    else v=`<b>Optimum at (${best[0]}, ${best[1]}).</b> The objective line slid to this corner — change a value and watch it jump to a different vertex.`;
-    $('lpVerdict').innerHTML=v;
+    if(invest) v=tr(`<b>Invest.</b> Expected value is +$${EV.toFixed(2)}M, comfortably above the $0 of walking away. On average, the bet pays.`,
+                    `<b>Инвестировать.</b> Ожидаемая ценность +$${EV.toFixed(2)} млн, заметно выше нуля при отказе. В среднем ставка окупается.`,
+                    `<b>Investitsiya qiling.</b> Kutilayotgan qiymat +$${EV.toFixed(2)} mln, voz kechishdagi $0 dan ancha yuqori. O'rtacha hisobda tikuv o'zini oqlaydi.`);
+    else if(EV===0) v=tr(`<b>A coin toss.</b> EV is exactly $0 — indifferent on paper, so risk preference decides.`,
+                    `<b>Орёл или решка.</b> Ожидаемая ценность ровно $0 — на бумаге безразлично, решает отношение к риску.`,
+                    `<b>Tanga tashlash.</b> Kutilayotgan qiymat aniq $0 — qog'ozda farqi yo'q, xavfga munosabat hal qiladi.`);
+    else v=tr(`<b>Don't invest.</b> Expected value is −$${Math.abs(EV).toFixed(2)}M; the downside outweighs the upside at these odds.`,
+                    `<b>Не инвестировать.</b> Ожидаемая ценность −$${Math.abs(EV).toFixed(2)} млн; при таких шансах риск перевешивает выгоду.`,
+                    `<b>Investitsiya qilmang.</b> Kutilayotgan qiymat −$${Math.abs(EV).toFixed(2)} mln; bu ehtimollarda zarar foydadan og'irroq.`);
+    $('dtVerdict').innerHTML=v;
   }
-  [c1,c2].forEach(s=>s.addEventListener('input',draw)); draw();
+  [p,w,l].forEach(s=>s.addEventListener('input',draw)); REDRAW.push(draw);
 })();
 
-/* ===== P2 — SIMPLEX ===== */
+/* ===== P2 — SCHOLARSHIP ===== */
 (function(){
-  const out=$('augOut');
-  const texts={
-    le:`<b>≤ constraint</b> &nbsp; 3x₁ + 4x₂ ≤ 36<br>→ add a <b style="color:var(--lime)">slack</b> variable:<br><code>3x₁ + 4x₂ + xₛ = 36</code><br><span style="color:var(--soft)">xₛ ≥ 0 = the leftover budget.</span>`,
-    ge:`<b>≥ constraint</b> &nbsp; x₁ + x₂ ≥ 5<br>→ subtract a <b style="color:var(--lime)">surplus</b> + add an <b style="color:var(--amber)">artificial</b>:<br><code>x₁ + x₂ − xₛₚ + xₐ = 5</code><br><span style="color:var(--soft)">xₐ is penalized by −M so it leaves.</span>`,
-    eq:`<b>= constraint</b> &nbsp; x₁ + x₂ = 5<br>→ add an <b style="color:var(--amber)">artificial</b> just to start:<br><code>x₁ + x₂ + xₐ = 5</code><br><span style="color:var(--soft)">0 = 5 is illegal, so we need a legal starting point.</span>`
-  };
-  document.querySelectorAll('#augMode button').forEach(b=>b.addEventListener('click',()=>{
-    document.querySelectorAll('#augMode button').forEach(x=>x.classList.remove('on'));
-    b.classList.add('on'); out.innerHTML=texts[b.dataset.t];
-  }));
-  out.innerHTML=texts.le;
-
-  const N=$('cxN'),M=$('cxM');
-  function logFact(n){let s=0;for(let i=2;i<=n;i++)s+=Math.log10(i);return s;}
-  function draw(){
-    let n=+N.value,m=+M.value;
-    if(m>n){m=n;M.value=n;trackFill(M);}
-    $('cxNv').textContent=n; $('cxMv').textContent=m;
-    $('cxBasic').textContent=m; $('cxNon').textContent=n-m;
-    const log10C=logFact(n)-logFact(m)-logFact(n-m);
-    let disp;
-    if(log10C<6){disp=Math.round(Math.pow(10,log10C)).toLocaleString();}
-    else{const exp=Math.floor(log10C);const mant=Math.pow(10,log10C-exp);disp=mant.toFixed(1)+' × 10';disp=`${mant.toFixed(1)} × 10<sup>${exp}</sup>`;}
-    $('cxCount').innerHTML=disp;
-    let v;
-    if(log10C<3) v=`<b>Small enough to check by hand.</b> Only a handful of corners — but real models are nothing like this.`;
-    else if(log10C<15) v=`<b>Already hopeless for a human.</b> No one is checking ${Math.pow(10,log10C).toExponential(1)} corners with a pencil.`;
-    else v=`<b>Astronomically large.</b> More corners than atoms in a speck of dust — this is exactly why Simplex <i>walks</i> to the optimum instead of enumerating.`;
-    $('cxVerdict').innerHTML=v;
-  }
-  [N,M].forEach(s=>s.addEventListener('input',draw)); draw();
-})();
-
-/* ===== P3 — LINEARIZATION ===== */
-(function(){
-  // mode switch
-  const panels={prod:$('linProd'),bigm:$('linBigm'),abs:$('linAbs')};
-  document.querySelectorAll('#linMode button').forEach(b=>b.addEventListener('click',()=>{
-    document.querySelectorAll('#linMode button').forEach(x=>x.classList.remove('on'));
-    b.classList.add('on');
-    for(const k in panels) panels[k].style.display=(k===b.dataset.t)?'block':'none';
-  }));
-  // product of binaries
-  let x1=0,x2=0;
-  function drawProd(){
-    $('lpx1').classList.toggle('on',x1===1); $('lpx1').querySelector('.px').textContent=x1;
-    $('lpx2').classList.toggle('on',x2===1); $('lpx2').querySelector('.px').textContent=x2;
-    const z=x1*x2; $('lpz').textContent=z;
-    const ok=(z<=x1)&&(z<=x2)&&(z>=x1+x2-1);
-    $('lpConstraints').innerHTML=`z ≤ x₁ &nbsp;→&nbsp; ${z} ≤ ${x1} ${z<=x1?'✓':'✗'}<br>z ≤ x₂ &nbsp;→&nbsp; ${z} ≤ ${x2} ${z<=x2?'✓':'✗'}<br>z ≥ x₁+x₂−1 &nbsp;→&nbsp; ${z} ≥ ${x1+x2-1} ${z>=x1+x2-1?'✓':'✗'}<br><span style="color:var(--lime)">z is forced to ${z} — exactly x₁·x₂.</span>`;
-  }
-  $('lpx1').addEventListener('click',()=>{x1=x1?0:1;drawProd();});
-  $('lpx2').addEventListener('click',()=>{x2=x2?0:1;drawProd();});
-  drawProd();
-  // big-m
-  let y=0;
-  function drawBigm(){
-    $('bmY').classList.toggle('on',y===1); $('bmY').querySelector('.px').textContent=y;
-    if(y===0) $('bmOut').innerHTML=`<b>y = 0 → constraint OFF.</b> The term M·(1−y) = M (a huge number), so <code>A ≤ B + M</code> is satisfied by anything. The rule is effectively switched off.`;
-    else $('bmOut').innerHTML=`<b>y = 1 → constraint ON.</b> M·(1−y) = 0, so it collapses to the real rule <code>A ≤ B</code>. The switch is engaged.`;
-  }
-  $('bmY').addEventListener('click',()=>{y=y?0:1;drawBigm();});
-  drawBigm();
-  // abs
-  const absD=$('absD');
-  function drawAbs(){
-    const d=+absD.value; $('absDv').textContent=d; $('absRaw').textContent=d; $('absVal').textContent=Math.abs(d);
-    $('absOut').innerHTML=`We add a variable <code>d</code> with <code>d ≥ (x−y)</code> and <code>d ≥ −(x−y)</code>, then minimize d. Both bounds pin d to <b>${Math.abs(d)}</b> = |x−y|, with no non-linear absolute-value sign anywhere.`;
-  }
-  absD.addEventListener('input',drawAbs); drawAbs();
-})();
-
-/* ===== P4 — PIZZA KNAPSACK (Branch & Bound) ===== */
-(function(){
-  const toppings=[
-    {n:'Mozzarella',c:4,s:11},{n:'Pepperoni',c:5,s:12},{n:'Mushroom',c:3,s:6},
-    {n:'Ham',c:5,s:11},{n:'Basil',c:2,s:4},{n:'Gorgonzola',c:6,s:14},
-    {n:'Olives',c:4,s:7},{n:'Chili',c:3,s:5}
-  ];
-  const BUDGET=13;
-  const sel=new Array(toppings.length).fill(false);
-  // brute-force optimum (2^n)
-  let optSat=0,optMask=0;
-  for(let m=0;m<(1<<toppings.length);m++){
-    let c=0,s=0;
-    for(let i=0;i<toppings.length;i++) if(m&(1<<i)){c+=toppings[i].c;s+=toppings[i].s;}
-    if(c<=BUDGET&&s>optSat){optSat=s;optMask=m;}
-  }
-  // LP relaxation upper bound: greedy by satisfaction/cost ratio, allow fraction
-  function relaxBound(){
-    const order=toppings.map((t,i)=>({i,r:t.s/t.c,c:t.c,s:t.s})).sort((a,b)=>b.r-a.r);
-    let rem=BUDGET,val=0;
-    for(const t of order){ if(t.c<=rem){val+=t.s;rem-=t.c;} else {val+=t.s*(rem/t.c);rem=0;break;} }
-    return val;
-  }
-  const relax=relaxBound();
-  function render(){
-    const box=$('pizzaToppings'); box.innerHTML='';
-    toppings.forEach((t,i)=>{
-      const b=document.createElement('button');
-      b.className='tgl'+(sel[i]?' on':'');
-      b.innerHTML=`${t.n} <span class="px">€${t.c} · +${t.s}</span>`;
-      b.addEventListener('click',()=>{sel[i]=!sel[i];update();});
-      box.appendChild(b);
-    });
-  }
+  const studs=[{n:'A',c:5000,v:8.5},{n:'B',c:7000,v:9.2},{n:'C',c:4000,v:6.8},{n:'D',c:3000,v:5.5},{n:'E',c:6000,v:7.9},{n:'F',c:2000,v:4}];
+  const BUD=20000; const sel=new Array(studs.length).fill(false);
+  let optV=0,optMask=0;
+  for(let m=0;m<(1<<studs.length);m++){let c=0,v=0;for(let i=0;i<studs.length;i++)if(m&(1<<i)){c+=studs[i].c;v+=studs[i].v;}if(c<=BUD&&v>optV){optV=+v.toFixed(2);optMask=m;}}
+  function render(){const box=$('schStudents');box.innerHTML='';const word=tr('Student','Студент','Talaba');studs.forEach((s,i)=>{const b=document.createElement('button');b.className='tgl'+(sel[i]?' on':'');b.innerHTML=`${word} ${s.n} <span class="px">€${(s.c/1000)}k · ${s.v}</span>`;b.addEventListener('click',()=>{sel[i]=!sel[i];update();});box.appendChild(b);});}
   function update(){
-    render();
-    let c=0,s=0; sel.forEach((on,i)=>{if(on){c+=toppings[i].c;s+=toppings[i].s;}});
-    $('pizzaCost').textContent='€'+c; $('pizzaSat').textContent=s;
-    $('pizzaRelax').textContent=relax.toFixed(1); $('pizzaOpt').textContent=optSat;
-    const over=c>BUDGET;
-    $('pizzaCostStat').className='stat'+(over?' bad':' good');
-    let v,cls='';
-    if(over){v=`<b>Over budget by €${c-BUDGET}.</b> Infeasible — Branch &amp; Bound would fathom this node immediately.`;cls=' over';}
-    else if(s===optSat){v=`🏆 <b>Optimal!</b> You matched Branch &amp; Bound at ${optSat} satisfaction for €${c}. No legal pizza beats this.`;cls=' win';}
-    else {v=`<b>Feasible: ${s} satisfaction, €${c}.</b> The optimum is ${optSat} — gap of ${optSat-s}. Keep swapping toppings.`;}
-    const el=$('pizzaVerdict'); el.className='verdict'+cls; el.innerHTML=v;
+    render(); let c=0,v=0; sel.forEach((on,i)=>{if(on){c+=studs[i].c;v+=studs[i].v;}});
+    $('schCost').textContent='€'+c.toLocaleString(); $('schImpact').textContent=v.toFixed(1);
+    $('schOpt').textContent=optV.toFixed(1); $('schLeft').textContent='€'+(BUD-c).toLocaleString();
+    const over=c>BUD; $('schCostStat').className='stat'+(over?' bad':' good');
+    let el=$('schVerdict'),txt,cls='';
+    if(over){txt=tr(`<b>Over budget by €${(c-BUD).toLocaleString()}.</b> Infeasible — this allocation breaks the €20,000 constraint.`,`<b>Превышение бюджета на €${(c-BUD).toLocaleString()}.</b> Недопустимо — нарушено ограничение €20 000.`,`<b>Byudjetdan €${(c-BUD).toLocaleString()} oshdi.</b> Yaroqsiz — €20 000 cheklovi buzildi.`);cls=' over';}
+    else if(Math.abs(v-optV)<0.001){txt=tr(`🏆 <b>Optimal allocation!</b> Total impact ${optV.toFixed(1)} — exactly what my model found. No feasible set does better.`,`🏆 <b>Оптимальное распределение!</b> Суммарная польза ${optV.toFixed(1)} — ровно как в моей модели. Лучше не получится.`,`🏆 <b>Optimal taqsimot!</b> Umumiy ta'sir ${optV.toFixed(1)} — aynan modelim topgan natija. Bundan yaxshisi yo'q.`);cls=' win';}
+    else{txt=tr(`<b>Feasible: impact ${v.toFixed(1)}, spend €${c.toLocaleString()}.</b> The optimum is ${optV.toFixed(1)} — keep swapping students.`,`<b>Допустимо: польза ${v.toFixed(1)}, расход €${c.toLocaleString()}.</b> Оптимум ${optV.toFixed(1)} — продолжай менять студентов.`,`<b>Yaroqli: ta'sir ${v.toFixed(1)}, sarf €${c.toLocaleString()}.</b> Optimum ${optV.toFixed(1)} — talabalarni almashtirishda davom eting.`);}
+    el.className='verdict'+cls; el.innerHTML=txt;
+  }
+  $('schClear').addEventListener('click',()=>{sel.fill(false);update();});
+  $('schReveal').addEventListener('click',()=>{for(let i=0;i<sel.length;i++)sel[i]=!!(optMask&(1<<i));update();});
+  REDRAW.push(update);
+})();
+
+/* ===== P3 — STAR WARS MATRIX ===== */
+(function(){
+  const hoth=[9,3,8,2], temp=[3,9,4,9];
+  const ws=[$('w0'),$('w1'),$('w2'),$('w3')];
+  function draw(){
+    const C=getC(); const w=ws.map(x=>+x.value); w.forEach((v,i)=>$('w'+i+'v').textContent=v);
+    const sw=w.reduce((a,b)=>a+b,0)||1;
+    const hScore=hoth.reduce((a,s,i)=>a+s*w[i],0)/sw;
+    const tScore=temp.reduce((a,s,i)=>a+s*w[i],0)/sw;
+    const H=200,bw=70,gap=70,x1=80,x2=80+bw+gap,maxV=10;
+    const Y=v=>H-30-(v/maxV)*(H-60);
+    const hWin=hScore>=tScore;
+    const tempLabel=tr('Temperate','Умеренная',"Mo'tadil");
+    $('swChart').innerHTML=`
+      <line x1="46" y1="${H-30}" x2="308" y2="${H-30}" stroke="${C.line}"/>
+      <rect x="${x1}" y="${Y(hScore)}" width="${bw}" height="${H-30-Y(hScore)}" rx="5" fill="${hWin?C.lime:C.line2}"/>
+      <rect x="${x2}" y="${Y(tScore)}" width="${bw}" height="${H-30-Y(tScore)}" rx="5" fill="${!hWin?C.lime:C.line2}"/>
+      <text x="${x1+bw/2}" y="${Y(hScore)-8}" text-anchor="middle" font-family="IBM Plex Mono" font-size="14" font-weight="700" fill="${hWin?C.lime:C.text}">${hScore.toFixed(1)}</text>
+      <text x="${x2+bw/2}" y="${Y(tScore)-8}" text-anchor="middle" font-family="IBM Plex Mono" font-size="14" font-weight="700" fill="${!hWin?C.lime:C.text}">${tScore.toFixed(1)}</text>
+      <text x="${x1+bw/2}" y="${H-12}" text-anchor="middle" font-family="IBM Plex Mono" font-size="11" fill="${C.text}">Hoth</text>
+      <text x="${x2+bw/2}" y="${H-12}" text-anchor="middle" font-family="IBM Plex Mono" font-size="11" fill="${C.text}">${tempLabel}</text>`;
+    let v;
+    if(hWin) v=tr(`<b>Pick Hoth (${hScore.toFixed(1)} vs ${tScore.toFixed(1)}).</b> With these weights, secrecy and defense outrank comfort — exactly the Rebels' "security &gt; comfort" call.`,
+                  `<b>Выбор — Хот (${hScore.toFixed(1)} против ${tScore.toFixed(1)}).</b> При таких весах скрытность и защита важнее комфорта — точь-в-точь выбор повстанцев «безопасность &gt; комфорт».`,
+                  `<b>Hoth tanlanadi (${hScore.toFixed(1)} vs ${tScore.toFixed(1)}).</b> Bu og'irliklarda maxfiylik va himoya qulaylikdan ustun — bu isyonchilarning «xavfsizlik &gt; qulaylik» qarori.`);
+    else v=tr(`<b>Pick the temperate world (${tScore.toFixed(1)} vs ${hScore.toFixed(1)}).</b> You've weighted comfort and easy operations highly, so the harsh hideout no longer wins.`,
+                  `<b>Выбор — умеренная планета (${tScore.toFixed(1)} против ${hScore.toFixed(1)}).</b> Вы высоко оценили комфорт и удобство операций, и суровое убежище проигрывает.`,
+                  `<b>Mo'tadil sayyora tanlanadi (${tScore.toFixed(1)} vs ${hScore.toFixed(1)}).</b> Qulaylik va operatsiya qulayligiga yuqori og'irlik berdingiz, shuning uchun qattiq boshpana yutqazadi.`);
+    $('swVerdict').innerHTML=v;
+  }
+  ws.forEach(s=>s.addEventListener('input',draw)); REDRAW.push(draw);
+})();
+
+/* ===== P4 — PIZZA B&B ===== */
+(function(){
+  const T=[{n:'Buffalo mozzarella',c:2,s:5},{n:'Gorgonzola',c:1.5,s:3.1},{n:'Ricotta',c:1,s:4.2},{n:'Burrata',c:3,s:4.7},{n:'Parma ham',c:3,s:7.2},{n:'Pancetta',c:2,s:4.2},{n:'Salame',c:2,s:8.3},{n:'Nduja',c:0.5,s:4.8},{n:'Zucchini',c:1,s:3.5},{n:'Fried eggplant',c:2,s:5.2}];
+  const BUD=7; const sel=new Array(T.length).fill(false);
+  let optS=0,optMask=0;
+  for(let m=0;m<(1<<T.length);m++){let c=0,s=0;for(let i=0;i<T.length;i++)if(m&(1<<i)){c+=T[i].c;s+=T[i].s;}if(c<=BUD+1e-9&&s>optS){optS=+s.toFixed(2);optMask=m;}}
+  const byRatio=[...T].sort((a,b)=>b.s/b.c-a.s/a.c); let rb=0,rem=BUD;
+  for(const t of byRatio){if(t.c<=rem){rb+=t.s;rem-=t.c;}else{rb+=t.s*(rem/t.c);rem=0;break;}}
+  const RELAX=+rb.toFixed(1);
+  function render(){const box=$('pizzaToppings');box.innerHTML='';T.forEach((t,i)=>{const b=document.createElement('button');b.className='tgl'+(sel[i]?' on':'');b.innerHTML=`${t.n} <span class="px">€${t.c} · ${t.s}</span>`;b.addEventListener('click',()=>{sel[i]=!sel[i];update();});box.appendChild(b);});}
+  function update(){
+    render(); let c=0,s=0; sel.forEach((on,i)=>{if(on){c+=T[i].c;s+=T[i].s;}});
+    $('pizzaCost').textContent='€'+c.toFixed(1); $('pizzaSat').textContent=s.toFixed(1);
+    $('pizzaRelax').textContent=RELAX.toFixed(1); $('pizzaOpt').textContent=optS.toFixed(1);
+    const over=c>BUD+1e-9; $('pizzaCostStat').className='stat'+(over?' bad':' good');
+    let el=$('pizzaVerdict'),txt,cls='';
+    if(over){txt=tr(`<b>Over budget by €${(c-BUD).toFixed(1)}.</b> Infeasible — B&B would fathom this node at once.`,`<b>Превышение бюджета на €${(c-BUD).toFixed(1)}.</b> Недопустимо — B&B сразу отсёк бы этот узел.`,`<b>Byudjetdan €${(c-BUD).toFixed(1)} oshdi.</b> Yaroqsiz — B&B bu tugunni darhol kesib tashlardi.`);cls=' over';}
+    else if(Math.abs(s-optS)<0.001){txt=tr(`🏆 <b>Optimal!</b> ${optS.toFixed(1)} satisfaction for €${c.toFixed(1)}. You matched Branch & Bound — and beat my in-class 25.6.`,`🏆 <b>Оптимум!</b> ${optS.toFixed(1)} удовольствия за €${c.toFixed(1)}. Вы сравнялись с Branch & Bound — и обошли мой результат 25.6.`,`🏆 <b>Optimal!</b> €${c.toFixed(1)} evaziga ${optS.toFixed(1)} mamnunlik. Branch & Bound bilan tenglashdingiz — va sinfdagi 25.6 dan o'tdingiz.`);cls=' win';}
+    else{txt=tr(`<b>Feasible: ${s.toFixed(1)} satisfaction, €${c.toFixed(1)}.</b> Optimum is ${optS.toFixed(1)} (gap ${(optS-s).toFixed(1)}). Keep swapping.`,`<b>Допустимо: ${s.toFixed(1)} удовольствия, €${c.toFixed(1)}.</b> Оптимум ${optS.toFixed(1)} (разрыв ${(optS-s).toFixed(1)}). Продолжай менять.`,`<b>Yaroqli: ${s.toFixed(1)} mamnunlik, €${c.toFixed(1)}.</b> Optimum ${optS.toFixed(1)} (farq ${(optS-s).toFixed(1)}). Almashtirishda davom eting.`);}
+    el.className='verdict'+cls; el.innerHTML=txt;
   }
   $('pizzaClear').addEventListener('click',()=>{sel.fill(false);update();});
   $('pizzaReveal').addEventListener('click',()=>{for(let i=0;i<sel.length;i++)sel[i]=!!(optMask&(1<<i));update();});
-  update();
+  function tree(){
+    const C=getC();
+    const good=tr('Successful path','Успешный путь',"Muvaffaqiyatli yo'l"), bad=tr('Failed attempt','Провал','Mag\u2019lubiyat');
+    const root=tr('Send scouts','Отправить разведку','Razvedka yuborish'), n1=tr('Undetected','Незамечены','Sezilmadi'), n2=tr('Spotted','Замечены','Sezildi');
+    $('bbTree').innerHTML=`
+      <line x1="260" y1="48" x2="140" y2="140" stroke="${C.lime}" stroke-width="2"/>
+      <line x1="260" y1="48" x2="380" y2="140" stroke="${C.red}" stroke-width="2"/>
+      <line x1="140" y1="140" x2="140" y2="240" stroke="${C.lime}" stroke-width="1.8"/>
+      <line x1="380" y1="140" x2="380" y2="240" stroke="${C.red}" stroke-width="1.8"/>
+      <rect x="222" y="30" width="76" height="30" rx="6" fill="${C.panel}" stroke="${C.cyan}" stroke-width="1.6"/>
+      <text x="260" y="49" text-anchor="middle" font-family="IBM Plex Mono" font-size="11" fill="${C.text}">${root}</text>
+      <circle cx="140" cy="140" r="22" fill="${C.panel}" stroke="${C.lime}" stroke-width="1.8"/>
+      <text x="140" y="144" text-anchor="middle" font-family="IBM Plex Mono" font-size="10" fill="${C.lime}">${n1}</text>
+      <circle cx="380" cy="140" r="22" fill="${C.panel}" stroke="${C.red}" stroke-width="1.8"/>
+      <text x="380" y="144" text-anchor="middle" font-family="IBM Plex Mono" font-size="10" fill="${C.red}">${n2}</text>
+      <rect x="78" y="240" width="124" height="44" rx="8" fill="${C.lime}" opacity=".15"/>
+      <rect x="78" y="240" width="124" height="44" rx="8" fill="none" stroke="${C.lime}" stroke-width="1.6"/>
+      <text x="140" y="266" text-anchor="middle" font-family="IBM Plex Mono" font-size="11" fill="${C.lime}">${good}</text>
+      <rect x="318" y="240" width="124" height="44" rx="8" fill="${C.red}" opacity=".13"/>
+      <rect x="318" y="240" width="124" height="44" rx="8" fill="none" stroke="${C.red}" stroke-width="1.6"/>
+      <text x="380" y="266" text-anchor="middle" font-family="IBM Plex Mono" font-size="11" fill="${C.red}">${bad}</text>`;
+  }
+  REDRAW.push(update); REDRAW.push(tree);
 })();
 
 /* ===== P5 — TSP ===== */
 (function(){
-  const nodes=['WH','A','B','C','D'];
-  const pos={WH:[55,150],A:[150,55],B:[270,90],C:[265,235],D:[140,255]};
-  const D={WH:{A:6,B:8,C:7,D:10},A:{WH:6,B:4,C:3,D:7},B:{WH:8,A:4,C:5,D:6},C:{WH:7,A:3,B:5,D:2},D:{WH:10,A:7,B:6,C:2}};
-  let closedCD=false;
-  function dist(a,b){if(closedCD&&((a==='C'&&b==='D')||(a==='D'&&b==='C')))return Infinity;return D[a][b];}
-  let route=['WH'];
-  // optimum via brute force over permutations of [A,B,C,D]
-  function perms(arr){if(arr.length<=1)return[arr];const r=[];arr.forEach((x,i)=>{const rest=arr.slice(0,i).concat(arr.slice(i+1));perms(rest).forEach(p=>r.push([x].concat(p)));});return r;}
-  function optimum(){
-    let best=Infinity,bestPath=null,count=0;
-    perms(['A','B','C','D']).forEach(p=>{
-      const path=['WH'].concat(p,['WH']); let cost=0,ok=true;
-      for(let i=0;i<path.length-1;i++){const d=dist(path[i],path[i+1]); if(d===Infinity){ok=false;break;} cost+=d;}
-      if(ok){ if(cost<best){best=cost;bestPath=path;count=1;} else if(cost===best){count++;} }
-    });
-    return {best,bestPath,count};
-  }
-  function routeCost(){
-    if(route.length<2)return 0;
-    let cost=0; const full=route.length===5?route.concat(['WH']):route;
-    for(let i=0;i<full.length-1;i++){const d=dist(full[i],full[i+1]);if(d===Infinity)return Infinity;cost+=d;}
-    return cost;
-  }
-  function drawMap(){
-    const used=new Set();
-    for(let i=0;i<route.length-1;i++)used.add(route[i]+'-'+route[i+1]);
-    const full=route.length===5?route.concat(['WH']):route;
-    const usedFull=new Set();
-    for(let i=0;i<full.length-1;i++)usedFull.add([full[i],full[i+1]].sort().join('-'));
-    let arcs='';
-    for(let i=0;i<nodes.length;i++)for(let j=i+1;j<nodes.length;j++){
-      const a=nodes[i],b=nodes[j]; const closed=closedCD&&((a==='C'&&b==='D')||(a==='D'&&b==='C'));
-      const on=usedFull.has([a,b].sort().join('-'));
-      const [x1,y1]=pos[a],[x2,y2]=pos[b];
-      arcs+=`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${on?C.lime:(closed?C.red:C.line2)}" stroke-width="${on?2.6:1}" ${closed?'stroke-dasharray="4 4"':''} opacity="${on?1:(closed?.5:.5)}"/>`;
-      const mx=(x1+x2)/2,my=(y1+y2)/2;
-      arcs+=`<text x="${mx}" y="${my}" font-family="IBM Plex Mono" font-size="10" fill="${closed?C.red:(on?C.lime:C.soft)}" text-anchor="middle" dy="-2">${closed?'✕':D[a][b]}</text>`;
+  const idx={WH:0,A:1,B:2,C:3,D:4};
+  const D=[[0,6,8,7,10],[6,0,4,3,7],[8,4,0,5,6],[7,3,5,0,2],[10,7,6,2,0]];
+  const pos={WH:[170,42],A:[58,118],B:[284,118],C:[92,250],D:[252,250]};
+  const towns=['A','B','C','D'];
+  let route=[], closedCD=false;
+  function edge(a,b){if(closedCD&&((a==='C'&&b==='D')||(a==='D'&&b==='C')))return Infinity;return D[idx[a]][idx[b]];}
+  function perms(arr){if(arr.length<=1)return [arr];const out=[];arr.forEach((x,i)=>{const rest=arr.slice(0,i).concat(arr.slice(i+1));perms(rest).forEach(p=>out.push([x,...p]));});return out;}
+  function solve(){let best=Infinity,cnt=0;perms(towns).forEach(p=>{let c=edge('WH',p[0]);for(let i=0;i<3;i++)c+=edge(p[i],p[i+1]);c+=edge(p[3],'WH');if(c<best-1e-9){best=c;cnt=1;}else if(Math.abs(c-best)<1e-9)cnt++;});return{best,cnt};}
+  function tourCost(){if(route.length<4)return null;let c=edge('WH',route[0]);for(let i=0;i<3;i++)c+=edge(route[i],route[i+1]);c+=edge(route[3],'WH');return c;}
+  function draw(){
+    const C=getC(); const {best,cnt}=solve();
+    let svg='';
+    const keys=Object.keys(pos);
+    for(let i=0;i<keys.length;i++)for(let j=i+1;j<keys.length;j++){
+      const a=keys[i],b=keys[j];const closed=closedCD&&((a==='C'&&b==='D')||(a==='D'&&b==='C'));
+      svg+=`<line x1="${pos[a][0]}" y1="${pos[a][1]}" x2="${pos[b][0]}" y2="${pos[b][1]}" stroke="${closed?C.red:C.line2}" stroke-width="${closed?1.4:1}" stroke-dasharray="${closed?'4 4':'none'}" opacity="${closed?.6:.4}"/>`;
     }
-    let circles='';
-    nodes.forEach(n=>{const [x,y]=pos[n];const inRoute=route.includes(n);const isLast=route[route.length-1]===n;
-      circles+=`<circle data-node="${n}" cx="${x}" cy="${y}" r="16" fill="${inRoute?'rgba(168,232,58,.18)':C.panel}" stroke="${isLast?C.lime:(inRoute?C.lime:C.line2)}" stroke-width="${isLast?3:2}"/>
-      <text x="${x}" y="${y}" dy="4" text-anchor="middle" font-family="Chakra Petch" font-size="12" font-weight="600" fill="${inRoute?C.lime:C.text}" style="pointer-events:none">${n}</text>`;});
-    $('tspMap').innerHTML=arcs+circles;
-    $('tspMap').querySelectorAll('circle[data-node]').forEach(el=>el.addEventListener('click',()=>clickNode(el.dataset.node)));
+    const path=['WH',...route]; if(route.length===4)path.push('WH');
+    for(let i=0;i<path.length-1;i++){const a=path[i],b=path[i+1];svg+=`<line x1="${pos[a][0]}" y1="${pos[a][1]}" x2="${pos[b][0]}" y2="${pos[b][1]}" stroke="${C.lime}" stroke-width="3" opacity=".9"/>`;}
+    keys.forEach(k=>{const isWH=k==='WH';const inR=route.includes(k);
+      svg+=`<circle cx="${pos[k][0]}" cy="${pos[k][1]}" r="${isWH?17:15}" fill="${isWH?C.cyan:(inR?C.lime:C.panel)}" stroke="${isWH?C.cyan:C.lime}" stroke-width="2" data-node="${k}" style="cursor:pointer"/>`;
+      svg+=`<text x="${pos[k][0]}" y="${pos[k][1]+4}" text-anchor="middle" font-family="IBM Plex Mono" font-size="11" font-weight="600" fill="${isWH||inR?C.bg:C.text}" pointer-events="none">${k}</text>`;
+      const ord=route.indexOf(k); if(ord>=0)svg+=`<circle cx="${pos[k][0]+13}" cy="${pos[k][1]-13}" r="8" fill="${C.amber}"/><text x="${pos[k][0]+13}" y="${pos[k][1]-10}" text-anchor="middle" font-family="IBM Plex Mono" font-size="9" fill="${C.bg}" pointer-events="none">${ord+1}</text>`;
+    });
+    $('tspMap').innerHTML=svg;
+    $('tspMap').querySelectorAll('[data-node]').forEach(c=>c.addEventListener('click',()=>{const k=c.getAttribute('data-node');if(k==='WH')return;const p=route.indexOf(k);if(p>=0)route.splice(p,1);else if(route.length<4)route.push(k);draw();}));
+    const rc=$('tspRoute'); rc.innerHTML='';
+    const seq=['WH',...route]; if(route.length===4)seq.push('WH');
+    seq.forEach((k,i)=>{const s=document.createElement('span');s.className='ch';s.textContent=k;rc.appendChild(s);if(i<seq.length-1){const ar=document.createElement('span');ar.className='ar';ar.textContent='→';rc.appendChild(ar);}});
+    $('tspOpt').textContent=best;
+    const cost=tourCost();
+    $('tspCost').textContent=cost===null?'—':(cost===Infinity?'✕':cost);
+    $('tspCloseCD').className='tgl'+(closedCD?' on':'');
+    $('tspCloseCD').textContent=closedCD?tr('Reopen road C–D','Открыть дорогу C–D',"C–D yo'lini ochish"):tr('Close road C–D','Закрыть дорогу C–D',"C–D yo'lini yopish");
+    let el=$('tspVerdict'),txt,cls='';
+    if(cost===null){const need=4-route.length;txt=tr(`Pick ${need} more town${need>1?'s':''}. Route auto-closes back to WH when all four are chosen.`,`Выберите ещё ${need} город(ов). Маршрут сам замкнётся на склад (WH), когда выбраны все четыре.`,`Yana ${need} ta shahar tanlang. To'rttasi tanlangach, marshrut avtomatik WH'ga qaytadi.`);}
+    else if(cost===Infinity){txt=tr(`<b>That road is closed.</b> This tour uses C–D, which is unavailable. Reset and route around it.`,`<b>Эта дорога закрыта.</b> Маршрут использует C–D, который недоступен. Сбросьте и объедьте.`,`<b>Bu yo'l yopiq.</b> Bu marshrut mavjud bo'lmagan C–D dan foydalanadi. Tiklang va aylanib o'ting.`);cls=' over';}
+    else if(Math.abs(cost-best)<1e-9){txt=tr(`🏆 <b>Optimal — ${cost}!</b> You found a minimum tour. ${cnt} different tours tie at this cost.`,`🏆 <b>Оптимум — ${cost}!</b> Вы нашли кратчайший маршрут. ${cnt} разных маршрутов имеют ту же стоимость.`,`🏆 <b>Optimal — ${cost}!</b> Eng qisqa marshrutni topdingiz. ${cnt} xil marshrut shu narxda teng.`);cls=' win';}
+    else{txt=tr(`<b>Total: ${cost}.</b> The optimum is ${best} (off by ${cost-best}). Reset and try a tighter loop.`,`<b>Итого: ${cost}.</b> Оптимум ${best} (хуже на ${cost-best}). Сбросьте и попробуйте короче.`,`<b>Jami: ${cost}.</b> Optimum ${best} (${cost-best} ga ko'p). Tiklang va qisqaroq aylanma sinab ko'ring.`);}
+    el.className='verdict'+cls; el.innerHTML=txt;
   }
-  function clickNode(n){
-    if(n==='WH')return;
-    if(route.includes(n))return;
-    if(route.length>=5)return;
-    route.push(n); update();
-  }
-  function update(){
-    drawMap();
-    // chips
-    const full=route.length===5?route.concat(['WH']):route.slice();
-    $('tspRoute').innerHTML=full.map((n,i)=>`<span class="ch">${n}</span>`+(i<full.length-1?'<span class="ar">→</span>':'')).join('');
-    const opt=optimum();
-    $('tspOpt').textContent=opt.best;
-    const cost=routeCost();
-    const done=route.length===5;
-    $('tspCost').textContent=done?(cost===Infinity?'invalid':cost):'…';
-    $('tspCostStat').className='stat'+(done&&cost===opt.best?' good':(done?' amber':''));
-    let v,cls='';
-    if(!done){v=`<b>Pick ${5-route.length} more town${5-route.length>1?'s':''}.</b> Route auto-closes back to WH when all four are chosen.`;}
-    else if(cost===Infinity){v=`<b>That road is closed.</b> This tour uses C–D, which is unavailable. Reset and route around it.`;cls=' over';}
-    else if(cost===opt.best){v=`🏆 <b>Optimal — ${cost}!</b> You found a minimum tour. ${opt.count} different tours tie at this cost.`;cls=' win';}
-    else{v=`<b>Total: ${cost}.</b> The optimum is ${opt.best} (off by ${cost-opt.best}). Reset and try a tighter loop.`;}
-    const el=$('tspVerdict'); el.className='verdict'+cls; el.innerHTML=v;
-  }
-  $('tspReset').addEventListener('click',()=>{route=['WH'];update();});
-  $('tspCloseCD').addEventListener('click',()=>{closedCD=!closedCD;$('tspCloseCD').classList.toggle('on',closedCD);$('tspCloseCD').textContent=closedCD?'Reopen road C–D':'Close road C–D';route=['WH'];update();});
-  update();
+  $('tspReset').addEventListener('click',()=>{route=[];draw();});
+  $('tspCloseCD').addEventListener('click',()=>{closedCD=!closedCD;draw();});
+  REDRAW.push(draw);
 })();
+
+applyLang(startLang);
 </script>
 </body>
 </html>
